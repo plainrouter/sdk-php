@@ -38,10 +38,16 @@ $client = new Client(token: getenv('PLAINROUTER_TOKEN'));
 $draft = $client->plans->launchPlansCopy(1, 'failed-plan-id');
 ```
 
-The zero-auth sandbox uses the same client without a token:
+To import a creative from a URL, start the import (HTTP 202) and read it back by ID until `status` is `'done'` or `'failed'`:
 
 ```php
-$example = (new Client())->sandbox->getSandbox();
+use Plainrouter\OpenAPI\Model\StoreCreativeFromUrlRequest;
+
+$started = $client->creatives->storeCreativeFromUrl(
+    1,
+    new StoreCreativeFromUrlRequest(['url' => 'https://cdn.example.com/ad.jpg']),
+);
+$current = $client->creatives->showCreativeUrlImport(1, $started->getImport()->getId());
 ```
 
 `$client->events->createEvent()` rejects a body that carries `visitor_id` or `user_data` without a valid `consent.captured_at` before any request is sent.
@@ -96,7 +102,7 @@ its async methods. `Plainrouter\CopyResponseClient` is public but marked
 `@internal`: it records responses for the copy facade, and callers should not
 instantiate or use it directly.
 
-`Plainrouter\Client` defaults to `Accept: application/json`; override with `accept: "..."`. API redirects throw `OpenAPI\ApiException` with status (`getCode()`) and `getResponseHeaders()`, before sync or async parsing, even with `http_errors => false`. Redirect following is disabled. Every generated operation is available through the curated service properties: `$client->actions`, `$client->actionDryRun`, `$client->actionReads`, `$client->actionRules`, `$client->adTests`, `$client->agentContext`, `$client->cookieDeclarations`, `$client->creatives`, `$client->events`, `$client->inventory`, `$client->operations`, `$client->plans`, and `$client->sandbox`. The generated namespace remains available for direct access without this policy.
+`Plainrouter\Client` defaults to `Accept: application/json`; override with `accept: "..."`. API redirects throw `OpenAPI\ApiException` with status (`getCode()`) and `getResponseHeaders()`, before sync or async parsing, even with `http_errors => false`. Redirect following is disabled. Every generated operation is available through the curated service properties: `$client->actions`, `$client->actionDryRun`, `$client->actionReads`, `$client->actionRules`, `$client->agentContext`, `$client->attributionRecords`, `$client->auditEvents`, `$client->cookieDeclarations`, `$client->creatives`, `$client->events`, `$client->inventory`, `$client->launchPolicies`, `$client->operations`, `$client->plans`, `$client->signalsExports`, and `$client->workspaces`. The generated namespace remains available for direct access without this policy.
 
 ## Development
 

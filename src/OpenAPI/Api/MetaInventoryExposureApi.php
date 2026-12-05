@@ -579,17 +579,18 @@ class MetaInventoryExposureApi
      * @param  string|null $adset_id adset_id (optional)
      * @param  string|null $ad_id ad_id (optional)
      * @param  bool|null $include_changes include_changes (optional)
+     * @param  bool|null $include_revisions Include revisions: what Meta changed on days already read in full, as old and new account totals per day. Default false. (optional)
      * @param  int|null $limit limit (optional)
      * @param  string|null $cursor cursor (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getInventoryMetrics'] to see the possible values for this operation
      *
      * @throws \Plainrouter\OpenAPI\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Plainrouter\OpenAPI\Model\GetInventoryMetrics200Response|\Plainrouter\OpenAPI\Model\ErrorMessage|\Plainrouter\OpenAPI\Model\ErrorMessage|\Plainrouter\OpenAPI\Model\ActionsTestsApiIndex404Response|\Plainrouter\OpenAPI\Model\ValidationError
+     * @return \Plainrouter\OpenAPI\Model\GetInventoryMetrics200Response|\Plainrouter\OpenAPI\Model\ErrorMessage|\Plainrouter\OpenAPI\Model\ErrorMessage|\Plainrouter\OpenAPI\Model\GetInventoryMetrics404Response|\Plainrouter\OpenAPI\Model\ValidationError
      */
-    public function getInventoryMetrics($workspace, $account_id, $start_date = null, $end_date = null, $campaign_id = null, $adset_id = null, $ad_id = null, $include_changes = null, $limit = null, $cursor = null, string $contentType = self::contentTypes['getInventoryMetrics'][0])
+    public function getInventoryMetrics($workspace, $account_id, $start_date = null, $end_date = null, $campaign_id = null, $adset_id = null, $ad_id = null, $include_changes = null, $include_revisions = null, $limit = null, $cursor = null, string $contentType = self::contentTypes['getInventoryMetrics'][0])
     {
-        list($response) = $this->getInventoryMetricsWithHttpInfo($workspace, $account_id, $start_date, $end_date, $campaign_id, $adset_id, $ad_id, $include_changes, $limit, $cursor, $contentType);
+        list($response) = $this->getInventoryMetricsWithHttpInfo($workspace, $account_id, $start_date, $end_date, $campaign_id, $adset_id, $ad_id, $include_changes, $include_revisions, $limit, $cursor, $contentType);
         return $response;
     }
 
@@ -606,17 +607,18 @@ class MetaInventoryExposureApi
      * @param  string|null $adset_id (optional)
      * @param  string|null $ad_id (optional)
      * @param  bool|null $include_changes (optional)
+     * @param  bool|null $include_revisions Include revisions: what Meta changed on days already read in full, as old and new account totals per day. Default false. (optional)
      * @param  int|null $limit (optional)
      * @param  string|null $cursor (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getInventoryMetrics'] to see the possible values for this operation
      *
      * @throws \Plainrouter\OpenAPI\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Plainrouter\OpenAPI\Model\GetInventoryMetrics200Response|\Plainrouter\OpenAPI\Model\ErrorMessage|\Plainrouter\OpenAPI\Model\ErrorMessage|\Plainrouter\OpenAPI\Model\ActionsTestsApiIndex404Response|\Plainrouter\OpenAPI\Model\ValidationError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Plainrouter\OpenAPI\Model\GetInventoryMetrics200Response|\Plainrouter\OpenAPI\Model\ErrorMessage|\Plainrouter\OpenAPI\Model\ErrorMessage|\Plainrouter\OpenAPI\Model\GetInventoryMetrics404Response|\Plainrouter\OpenAPI\Model\ValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getInventoryMetricsWithHttpInfo($workspace, $account_id, $start_date = null, $end_date = null, $campaign_id = null, $adset_id = null, $ad_id = null, $include_changes = null, $limit = null, $cursor = null, string $contentType = self::contentTypes['getInventoryMetrics'][0])
+    public function getInventoryMetricsWithHttpInfo($workspace, $account_id, $start_date = null, $end_date = null, $campaign_id = null, $adset_id = null, $ad_id = null, $include_changes = null, $include_revisions = null, $limit = null, $cursor = null, string $contentType = self::contentTypes['getInventoryMetrics'][0])
     {
-        $request = $this->getInventoryMetricsRequest($workspace, $account_id, $start_date, $end_date, $campaign_id, $adset_id, $ad_id, $include_changes, $limit, $cursor, $contentType);
+        $request = $this->getInventoryMetricsRequest($workspace, $account_id, $start_date, $end_date, $campaign_id, $adset_id, $ad_id, $include_changes, $include_revisions, $limit, $cursor, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -662,7 +664,7 @@ class MetaInventoryExposureApi
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\Plainrouter\OpenAPI\Model\ActionsTestsApiIndex404Response',
+                        '\Plainrouter\OpenAPI\Model\GetInventoryMetrics404Response',
                         $request,
                         $response,
                     );
@@ -723,7 +725,7 @@ class MetaInventoryExposureApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Plainrouter\OpenAPI\Model\ActionsTestsApiIndex404Response',
+                        '\Plainrouter\OpenAPI\Model\GetInventoryMetrics404Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -756,6 +758,7 @@ class MetaInventoryExposureApi
      * @param  string|null $adset_id (optional)
      * @param  string|null $ad_id (optional)
      * @param  bool|null $include_changes (optional)
+     * @param  bool|null $include_revisions Include revisions: what Meta changed on days already read in full, as old and new account totals per day. Default false. (optional)
      * @param  int|null $limit (optional)
      * @param  string|null $cursor (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getInventoryMetrics'] to see the possible values for this operation
@@ -763,9 +766,9 @@ class MetaInventoryExposureApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getInventoryMetricsAsync($workspace, $account_id, $start_date = null, $end_date = null, $campaign_id = null, $adset_id = null, $ad_id = null, $include_changes = null, $limit = null, $cursor = null, string $contentType = self::contentTypes['getInventoryMetrics'][0])
+    public function getInventoryMetricsAsync($workspace, $account_id, $start_date = null, $end_date = null, $campaign_id = null, $adset_id = null, $ad_id = null, $include_changes = null, $include_revisions = null, $limit = null, $cursor = null, string $contentType = self::contentTypes['getInventoryMetrics'][0])
     {
-        return $this->getInventoryMetricsAsyncWithHttpInfo($workspace, $account_id, $start_date, $end_date, $campaign_id, $adset_id, $ad_id, $include_changes, $limit, $cursor, $contentType)
+        return $this->getInventoryMetricsAsyncWithHttpInfo($workspace, $account_id, $start_date, $end_date, $campaign_id, $adset_id, $ad_id, $include_changes, $include_revisions, $limit, $cursor, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -786,6 +789,7 @@ class MetaInventoryExposureApi
      * @param  string|null $adset_id (optional)
      * @param  string|null $ad_id (optional)
      * @param  bool|null $include_changes (optional)
+     * @param  bool|null $include_revisions Include revisions: what Meta changed on days already read in full, as old and new account totals per day. Default false. (optional)
      * @param  int|null $limit (optional)
      * @param  string|null $cursor (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getInventoryMetrics'] to see the possible values for this operation
@@ -793,10 +797,10 @@ class MetaInventoryExposureApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getInventoryMetricsAsyncWithHttpInfo($workspace, $account_id, $start_date = null, $end_date = null, $campaign_id = null, $adset_id = null, $ad_id = null, $include_changes = null, $limit = null, $cursor = null, string $contentType = self::contentTypes['getInventoryMetrics'][0])
+    public function getInventoryMetricsAsyncWithHttpInfo($workspace, $account_id, $start_date = null, $end_date = null, $campaign_id = null, $adset_id = null, $ad_id = null, $include_changes = null, $include_revisions = null, $limit = null, $cursor = null, string $contentType = self::contentTypes['getInventoryMetrics'][0])
     {
         $returnType = '\Plainrouter\OpenAPI\Model\GetInventoryMetrics200Response';
-        $request = $this->getInventoryMetricsRequest($workspace, $account_id, $start_date, $end_date, $campaign_id, $adset_id, $ad_id, $include_changes, $limit, $cursor, $contentType);
+        $request = $this->getInventoryMetricsRequest($workspace, $account_id, $start_date, $end_date, $campaign_id, $adset_id, $ad_id, $include_changes, $include_revisions, $limit, $cursor, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -834,7 +838,7 @@ class MetaInventoryExposureApi
                     \Plainrouter\GeneratedErrorResponses::apply($apiException, $this->client, [
                         401 => '\Plainrouter\OpenAPI\Model\ErrorMessage',
                         403 => '\Plainrouter\OpenAPI\Model\ErrorMessage',
-                        404 => '\Plainrouter\OpenAPI\Model\ActionsTestsApiIndex404Response',
+                        404 => '\Plainrouter\OpenAPI\Model\GetInventoryMetrics404Response',
                         422 => '\Plainrouter\OpenAPI\Model\ValidationError',
                     ]);
                     throw $apiException;
@@ -853,6 +857,7 @@ class MetaInventoryExposureApi
      * @param  string|null $adset_id (optional)
      * @param  string|null $ad_id (optional)
      * @param  bool|null $include_changes (optional)
+     * @param  bool|null $include_revisions Include revisions: what Meta changed on days already read in full, as old and new account totals per day. Default false. (optional)
      * @param  int|null $limit (optional)
      * @param  string|null $cursor (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getInventoryMetrics'] to see the possible values for this operation
@@ -860,7 +865,7 @@ class MetaInventoryExposureApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getInventoryMetricsRequest($workspace, $account_id, $start_date = null, $end_date = null, $campaign_id = null, $adset_id = null, $ad_id = null, $include_changes = null, $limit = null, $cursor = null, string $contentType = self::contentTypes['getInventoryMetrics'][0])
+    public function getInventoryMetricsRequest($workspace, $account_id, $start_date = null, $end_date = null, $campaign_id = null, $adset_id = null, $ad_id = null, $include_changes = null, $include_revisions = null, $limit = null, $cursor = null, string $contentType = self::contentTypes['getInventoryMetrics'][0])
     {
 
         // verify the required parameter 'workspace' is set
@@ -890,6 +895,7 @@ class MetaInventoryExposureApi
         if ($ad_id !== null && strlen($ad_id) > 128) {
             throw new \InvalidArgumentException('invalid length for "$ad_id" when calling MetaInventoryExposureApi.getInventoryMetrics, must be smaller than or equal to 128.');
         }
+
 
 
         if ($limit !== null && $limit > 100) {
@@ -960,6 +966,15 @@ class MetaInventoryExposureApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $include_changes,
             'include_changes', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $include_revisions,
+            'include_revisions', // param base name
             'boolean', // openApiType
             'form', // style
             true, // explode

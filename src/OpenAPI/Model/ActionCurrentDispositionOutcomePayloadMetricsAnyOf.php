@@ -533,7 +533,7 @@ class ActionCurrentDispositionOutcomePayloadMetricsAnyOf implements ModelInterfa
     /**
      * Sets spend_minor
      *
-     * @param string|null $spend_minor Decimal spend in ISO currency minor units; null when daily mirror data is missing.
+     * @param string|null $spend_minor Decimal spend in ISO currency subunits; null when spend is unavailable, including missing daily mirror data or a currency without an ISO subunit.
      *
      * @return self
      */
@@ -567,7 +567,7 @@ class ActionCurrentDispositionOutcomePayloadMetricsAnyOf implements ModelInterfa
     /**
      * Sets counted_arrivals
      *
-     * @param int|null $counted_arrivals Arrivals counted by PlainRouter through Signals, never provider conversions.
+     * @param int|null $counted_arrivals Arrivals counted by Plainrouter through Signals, never provider conversions.
      *
      * @return self
      */

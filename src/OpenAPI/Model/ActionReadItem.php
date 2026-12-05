@@ -64,6 +64,8 @@ class ActionReadItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'target_entity_type' => 'string',
         'target_entity_id' => 'string',
         'target_entity_name' => 'string',
+        'automation_context' => 'array<string,mixed>',
+        'copy_result' => '\Plainrouter\OpenAPI\Model\ActionCopyResult',
         'counted_evidence' => '\Plainrouter\OpenAPI\Model\ActionReadItemCountedEvidence',
         'params' => '\Plainrouter\OpenAPI\Model\ActionProposalReadProposalActionsInnerParams',
         'rationale' => 'string',
@@ -93,6 +95,8 @@ class ActionReadItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'target_entity_type' => null,
         'target_entity_id' => null,
         'target_entity_name' => null,
+        'automation_context' => null,
+        'copy_result' => null,
         'counted_evidence' => null,
         'params' => null,
         'rationale' => null,
@@ -120,6 +124,8 @@ class ActionReadItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'target_entity_type' => false,
         'target_entity_id' => false,
         'target_entity_name' => true,
+        'automation_context' => false,
+        'copy_result' => true,
         'counted_evidence' => true,
         'params' => false,
         'rationale' => false,
@@ -227,6 +233,8 @@ class ActionReadItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'target_entity_type' => 'target_entity_type',
         'target_entity_id' => 'target_entity_id',
         'target_entity_name' => 'target_entity_name',
+        'automation_context' => 'automation_context',
+        'copy_result' => 'copy_result',
         'counted_evidence' => 'counted_evidence',
         'params' => 'params',
         'rationale' => 'rationale',
@@ -254,6 +262,8 @@ class ActionReadItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'target_entity_type' => 'setTargetEntityType',
         'target_entity_id' => 'setTargetEntityId',
         'target_entity_name' => 'setTargetEntityName',
+        'automation_context' => 'setAutomationContext',
+        'copy_result' => 'setCopyResult',
         'counted_evidence' => 'setCountedEvidence',
         'params' => 'setParams',
         'rationale' => 'setRationale',
@@ -281,6 +291,8 @@ class ActionReadItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'target_entity_type' => 'getTargetEntityType',
         'target_entity_id' => 'getTargetEntityId',
         'target_entity_name' => 'getTargetEntityName',
+        'automation_context' => 'getAutomationContext',
+        'copy_result' => 'getCopyResult',
         'counted_evidence' => 'getCountedEvidence',
         'params' => 'getParams',
         'rationale' => 'getRationale',
@@ -352,6 +364,8 @@ class ActionReadItem implements ModelInterface, ArrayAccess, \JsonSerializable
     public const TYPE_DUPLICATE_AD_WITH_CREATIVE = 'duplicate_ad_with_creative';
     public const TYPE_DUPLICATE_ADSET = 'duplicate_adset';
     public const TYPE_DUPLICATE_AD_WITH_CREATIVE_V2 = 'duplicate_ad_with_creative_v2';
+    public const TYPE_DUPLICATE_CAMPAIGN_TREE = 'duplicate_campaign_tree';
+    public const TYPE_DUPLICATE_AD_SET_TREE = 'duplicate_ad_set_tree';
     public const STATUS_PENDING = 'pending';
     public const STATUS_APPROVED_WITHOUT_EXECUTION = 'approved_without_execution';
     public const STATUS_REJECTED = 'rejected';
@@ -407,6 +421,8 @@ class ActionReadItem implements ModelInterface, ArrayAccess, \JsonSerializable
             self::TYPE_DUPLICATE_AD_WITH_CREATIVE,
             self::TYPE_DUPLICATE_ADSET,
             self::TYPE_DUPLICATE_AD_WITH_CREATIVE_V2,
+            self::TYPE_DUPLICATE_CAMPAIGN_TREE,
+            self::TYPE_DUPLICATE_AD_SET_TREE,
         ];
     }
 
@@ -495,6 +511,8 @@ class ActionReadItem implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('target_entity_type', $data ?? [], null);
         $this->setIfExists('target_entity_id', $data ?? [], null);
         $this->setIfExists('target_entity_name', $data ?? [], null);
+        $this->setIfExists('automation_context', $data ?? [], null);
+        $this->setIfExists('copy_result', $data ?? [], null);
         $this->setIfExists('counted_evidence', $data ?? [], null);
         $this->setIfExists('params', $data ?? [], null);
         $this->setIfExists('rationale', $data ?? [], null);
@@ -837,6 +855,67 @@ class ActionReadItem implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['target_entity_name'] = $target_entity_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets automation_context
+     *
+     * @return array<string,mixed>|null
+     */
+    public function getAutomationContext()
+    {
+        return $this->container['automation_context'];
+    }
+
+    /**
+     * Sets automation_context
+     *
+     * @param array<string,mixed>|null $automation_context Frozen automation turn-on authorization, revision, check, slot, item, condition snapshot hash, freshness and operation key. Present for automation runs.
+     *
+     * @return self
+     */
+    public function setAutomationContext($automation_context)
+    {
+        if (is_null($automation_context)) {
+            throw new \InvalidArgumentException('non-nullable automation_context cannot be null');
+        }
+        $this->container['automation_context'] = $automation_context;
+
+        return $this;
+    }
+
+    /**
+     * Gets copy_result
+     *
+     * @return \Plainrouter\OpenAPI\Model\ActionCopyResult|null
+     */
+    public function getCopyResult()
+    {
+        return $this->container['copy_result'];
+    }
+
+    /**
+     * Sets copy_result
+     *
+     * @param \Plainrouter\OpenAPI\Model\ActionCopyResult|null $copy_result copy_result
+     *
+     * @return self
+     */
+    public function setCopyResult($copy_result)
+    {
+        if (is_null($copy_result)) {
+            array_push($this->openAPINullablesSetToNull, 'copy_result');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('copy_result', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['copy_result'] = $copy_result;
 
         return $this;
     }

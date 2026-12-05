@@ -58,7 +58,8 @@ class GetAccountInventory200ResponseSummary implements ModelInterface, ArrayAcce
      */
     protected static $openAPITypes = [
         'total' => 'int',
-        'by_level' => 'array<string,int>'
+        'by_level' => 'array<string,int>',
+        'tag_coverage' => '\Plainrouter\OpenAPI\Model\GetAccountInventory200ResponseSummaryTagCoverage'
     ];
 
     /**
@@ -70,7 +71,8 @@ class GetAccountInventory200ResponseSummary implements ModelInterface, ArrayAcce
      */
     protected static $openAPIFormats = [
         'total' => null,
-        'by_level' => null
+        'by_level' => null,
+        'tag_coverage' => null
     ];
 
     /**
@@ -80,7 +82,8 @@ class GetAccountInventory200ResponseSummary implements ModelInterface, ArrayAcce
      */
     protected static array $openAPINullables = [
         'total' => false,
-        'by_level' => false
+        'by_level' => false,
+        'tag_coverage' => false
     ];
 
     /**
@@ -170,7 +173,8 @@ class GetAccountInventory200ResponseSummary implements ModelInterface, ArrayAcce
      */
     protected static $attributeMap = [
         'total' => 'total',
-        'by_level' => 'by_level'
+        'by_level' => 'by_level',
+        'tag_coverage' => 'tag_coverage'
     ];
 
     /**
@@ -180,7 +184,8 @@ class GetAccountInventory200ResponseSummary implements ModelInterface, ArrayAcce
      */
     protected static $setters = [
         'total' => 'setTotal',
-        'by_level' => 'setByLevel'
+        'by_level' => 'setByLevel',
+        'tag_coverage' => 'setTagCoverage'
     ];
 
     /**
@@ -190,7 +195,8 @@ class GetAccountInventory200ResponseSummary implements ModelInterface, ArrayAcce
      */
     protected static $getters = [
         'total' => 'getTotal',
-        'by_level' => 'getByLevel'
+        'by_level' => 'getByLevel',
+        'tag_coverage' => 'getTagCoverage'
     ];
 
     /**
@@ -252,6 +258,7 @@ class GetAccountInventory200ResponseSummary implements ModelInterface, ArrayAcce
     {
         $this->setIfExists('total', $data ?? [], null);
         $this->setIfExists('by_level', $data ?? [], null);
+        $this->setIfExists('tag_coverage', $data ?? [], null);
     }
 
     /**
@@ -281,6 +288,15 @@ class GetAccountInventory200ResponseSummary implements ModelInterface, ArrayAcce
     {
         $invalidProperties = [];
 
+        if ($this->container['total'] === null) {
+            $invalidProperties[] = "'total' can't be null";
+        }
+        if ($this->container['by_level'] === null) {
+            $invalidProperties[] = "'by_level' can't be null";
+        }
+        if ($this->container['tag_coverage'] === null) {
+            $invalidProperties[] = "'tag_coverage' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -299,7 +315,7 @@ class GetAccountInventory200ResponseSummary implements ModelInterface, ArrayAcce
     /**
      * Gets total
      *
-     * @return int|null
+     * @return int
      */
     public function getTotal()
     {
@@ -309,7 +325,7 @@ class GetAccountInventory200ResponseSummary implements ModelInterface, ArrayAcce
     /**
      * Sets total
      *
-     * @param int|null $total total
+     * @param int $total total
      *
      * @return self
      */
@@ -326,7 +342,7 @@ class GetAccountInventory200ResponseSummary implements ModelInterface, ArrayAcce
     /**
      * Gets by_level
      *
-     * @return array<string,int>|null
+     * @return array<string,int>
      */
     public function getByLevel()
     {
@@ -336,7 +352,7 @@ class GetAccountInventory200ResponseSummary implements ModelInterface, ArrayAcce
     /**
      * Sets by_level
      *
-     * @param array<string,int>|null $by_level by_level
+     * @param array<string,int> $by_level by_level
      *
      * @return self
      */
@@ -346,6 +362,33 @@ class GetAccountInventory200ResponseSummary implements ModelInterface, ArrayAcce
             throw new \InvalidArgumentException('non-nullable by_level cannot be null');
         }
         $this->container['by_level'] = $by_level;
+
+        return $this;
+    }
+
+    /**
+     * Gets tag_coverage
+     *
+     * @return \Plainrouter\OpenAPI\Model\GetAccountInventory200ResponseSummaryTagCoverage
+     */
+    public function getTagCoverage()
+    {
+        return $this->container['tag_coverage'];
+    }
+
+    /**
+     * Sets tag_coverage
+     *
+     * @param \Plainrouter\OpenAPI\Model\GetAccountInventory200ResponseSummaryTagCoverage $tag_coverage tag_coverage
+     *
+     * @return self
+     */
+    public function setTagCoverage($tag_coverage)
+    {
+        if (is_null($tag_coverage)) {
+            throw new \InvalidArgumentException('non-nullable tag_coverage cannot be null');
+        }
+        $this->container['tag_coverage'] = $tag_coverage;
 
         return $this;
     }

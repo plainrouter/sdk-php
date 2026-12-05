@@ -59,7 +59,7 @@ class ActionProposalInputActionsInnerAnyOf7 implements ModelInterface, ArrayAcce
     protected static $openAPITypes = [
         'type' => 'string',
         'target_entity' => '\Plainrouter\OpenAPI\Model\ActionProposalInputActionsInnerAnyOf4TargetEntity',
-        'params' => 'object',
+        'params' => '\Plainrouter\OpenAPI\Model\ActionProposalInputActionsInnerAnyOf7Params',
         'rationale' => 'string',
         'idempotency_key' => 'string'
     ];
@@ -252,7 +252,7 @@ class ActionProposalInputActionsInnerAnyOf7 implements ModelInterface, ArrayAcce
         return self::$openAPIModelName;
     }
 
-    public const TYPE_CREATE_CAMPAIGN = 'create_campaign';
+    public const TYPE_UPLOAD_ASSET = 'upload_asset';
 
     /**
      * Gets allowable values of the enum
@@ -262,7 +262,7 @@ class ActionProposalInputActionsInnerAnyOf7 implements ModelInterface, ArrayAcce
     public function getTypeAllowableValues()
     {
         return [
-            self::TYPE_CREATE_CAMPAIGN,
+            self::TYPE_UPLOAD_ASSET,
         ];
     }
 
@@ -427,7 +427,7 @@ class ActionProposalInputActionsInnerAnyOf7 implements ModelInterface, ArrayAcce
     /**
      * Gets params
      *
-     * @return object
+     * @return \Plainrouter\OpenAPI\Model\ActionProposalInputActionsInnerAnyOf7Params
      */
     public function getParams()
     {
@@ -437,7 +437,7 @@ class ActionProposalInputActionsInnerAnyOf7 implements ModelInterface, ArrayAcce
     /**
      * Sets params
      *
-     * @param object $params params
+     * @param \Plainrouter\OpenAPI\Model\ActionProposalInputActionsInnerAnyOf7Params $params params
      *
      * @return self
      */

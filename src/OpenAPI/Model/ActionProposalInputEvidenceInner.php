@@ -367,7 +367,7 @@ class ActionProposalInputEvidenceInner implements ModelInterface, ArrayAccess, \
     /**
      * Sets source_tool
      *
-     * @param string $source_tool source_tool
+     * @param string $source_tool Evidence source name. staged-asset-manifest is the server-held manifest of a staged upload. Cite it with action_index set to the upload_asset action whose staged_asset_id and content_sha256 it matches. It is not a callable tool.
      *
      * @return self
      */

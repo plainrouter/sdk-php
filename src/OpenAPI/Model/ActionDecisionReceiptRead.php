@@ -57,7 +57,7 @@ class ActionDecisionReceiptRead implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $openAPITypes = [
-        'document' => 'array<string,mixed>',
+        'document' => '\Plainrouter\OpenAPI\Model\ActionDecisionReceiptReadDocument',
         'document_sha256' => 'string',
         'chain_entry' => '\Plainrouter\OpenAPI\Model\ActionDecisionReceiptReadChainEntry',
         'disposition' => '\Plainrouter\OpenAPI\Model\ActionCurrentDisposition'
@@ -325,7 +325,7 @@ class ActionDecisionReceiptRead implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Gets document
      *
-     * @return array<string,mixed>
+     * @return \Plainrouter\OpenAPI\Model\ActionDecisionReceiptReadDocument
      */
     public function getDocument()
     {
@@ -335,7 +335,7 @@ class ActionDecisionReceiptRead implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets document
      *
-     * @param array<string,mixed> $document document
+     * @param \Plainrouter\OpenAPI\Model\ActionDecisionReceiptReadDocument $document document
      *
      * @return self
      */

@@ -252,7 +252,7 @@ class ActionProposalInputActionsInnerAnyOf6 implements ModelInterface, ArrayAcce
         return self::$openAPIModelName;
     }
 
-    public const TYPE_ROLLBACK = 'rollback';
+    public const TYPE_CREATE_AD = 'create_ad';
 
     /**
      * Gets allowable values of the enum
@@ -262,7 +262,7 @@ class ActionProposalInputActionsInnerAnyOf6 implements ModelInterface, ArrayAcce
     public function getTypeAllowableValues()
     {
         return [
-            self::TYPE_ROLLBACK,
+            self::TYPE_CREATE_AD,
         ];
     }
 

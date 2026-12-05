@@ -864,7 +864,7 @@ class GetInventoryMetrics200ResponseMetricsInner implements ModelInterface, Arra
     /**
      * Sets fetched_at
      *
-     * @param string|null $fetched_at fetched_at
+     * @param string|null $fetched_at When this row was last written from Meta. Freshness is reported by staleness, not this field.
      *
      * @return self
      */

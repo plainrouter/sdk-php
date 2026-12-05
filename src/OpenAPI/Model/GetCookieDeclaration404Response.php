@@ -57,6 +57,7 @@ class GetCookieDeclaration404Response implements ModelInterface, ArrayAccess, \J
      * @var string[]
      */
     protected static $openAPITypes = [
+        'message' => 'string',
         'error' => '\Plainrouter\OpenAPI\Model\ApiRouteNotFoundError',
         'request' => '\Plainrouter\OpenAPI\Model\ApiRouteNotFoundRequest',
         'resources' => '\Plainrouter\OpenAPI\Model\ApiRouteNotFoundResources'
@@ -70,6 +71,7 @@ class GetCookieDeclaration404Response implements ModelInterface, ArrayAccess, \J
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'message' => null,
         'error' => null,
         'request' => null,
         'resources' => null
@@ -81,6 +83,7 @@ class GetCookieDeclaration404Response implements ModelInterface, ArrayAccess, \J
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'message' => false,
         'error' => false,
         'request' => false,
         'resources' => false
@@ -172,6 +175,7 @@ class GetCookieDeclaration404Response implements ModelInterface, ArrayAccess, \J
      * @var string[]
      */
     protected static $attributeMap = [
+        'message' => 'message',
         'error' => 'error',
         'request' => 'request',
         'resources' => 'resources'
@@ -183,6 +187,7 @@ class GetCookieDeclaration404Response implements ModelInterface, ArrayAccess, \J
      * @var string[]
      */
     protected static $setters = [
+        'message' => 'setMessage',
         'error' => 'setError',
         'request' => 'setRequest',
         'resources' => 'setResources'
@@ -194,6 +199,7 @@ class GetCookieDeclaration404Response implements ModelInterface, ArrayAccess, \J
      * @var string[]
      */
     protected static $getters = [
+        'message' => 'getMessage',
         'error' => 'getError',
         'request' => 'getRequest',
         'resources' => 'getResources'
@@ -256,6 +262,7 @@ class GetCookieDeclaration404Response implements ModelInterface, ArrayAccess, \J
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('message', $data ?? [], null);
         $this->setIfExists('error', $data ?? [], null);
         $this->setIfExists('request', $data ?? [], null);
         $this->setIfExists('resources', $data ?? [], null);
@@ -288,6 +295,9 @@ class GetCookieDeclaration404Response implements ModelInterface, ArrayAccess, \J
     {
         $invalidProperties = [];
 
+        if ($this->container['message'] === null) {
+            $invalidProperties[] = "'message' can't be null";
+        }
         if ($this->container['error'] === null) {
             $invalidProperties[] = "'error' can't be null";
         }
@@ -311,6 +321,33 @@ class GetCookieDeclaration404Response implements ModelInterface, ArrayAccess, \J
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets message
+     *
+     * @return string
+     */
+    public function getMessage()
+    {
+        return $this->container['message'];
+    }
+
+    /**
+     * Sets message
+     *
+     * @param string $message message
+     *
+     * @return self
+     */
+    public function setMessage($message)
+    {
+        if (is_null($message)) {
+            throw new \InvalidArgumentException('non-nullable message cannot be null');
+        }
+        $this->container['message'] = $message;
+
+        return $this;
+    }
 
     /**
      * Gets error

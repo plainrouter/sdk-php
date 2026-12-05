@@ -35,7 +35,7 @@ use \Plainrouter\OpenAPI\ObjectSerializer;
  * ActionCurrentDispositionOutcomePayload Class Doc Comment
  *
  * @category Class
- * @description Write-once outcome. Management comparisons use PlainRouter counted arrivals and Inventory spend. Resume compares the target after the change with the rest of the same account over those same days. Pause is not judged. Missing data never yields a verdict. Other action types retain their existing payloads.
+ * @description Write-once outcome. Management comparisons use Plainrouter counted arrivals and Inventory spend. Resume compares the target after the change with the rest of the same account over those same days. Pause is not judged. Missing data never yields a verdict. Other action types retain their existing payloads.
  * @package  Plainrouter\OpenAPI
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

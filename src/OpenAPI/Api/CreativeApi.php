@@ -83,6 +83,9 @@ class CreativeApi
         'launchCreativesStatus' => [
             'application/json',
         ],
+        'showCreativeUrlImport' => [
+            'application/json',
+        ],
         'storeCreative' => [
             'multipart/form-data',
         ],
@@ -1252,6 +1255,366 @@ class CreativeApi
     }
 
     /**
+     * Operation showCreativeUrlImport
+     *
+     * Read a creative URL import
+     *
+     * @param  int $workspace The workspace ID (required)
+     * @param  string $import import (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['showCreativeUrlImport'] to see the possible values for this operation
+     *
+     * @throws \Plainrouter\OpenAPI\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Plainrouter\OpenAPI\Model\CreativeUrlImportRead|\Plainrouter\OpenAPI\Model\ErrorMessage|\Plainrouter\OpenAPI\Model\ErrorMessage|\Plainrouter\OpenAPI\Model\GetAuditEvents404Response|\Plainrouter\OpenAPI\Model\ValidationError
+     */
+    public function showCreativeUrlImport($workspace, $import, string $contentType = self::contentTypes['showCreativeUrlImport'][0])
+    {
+        list($response) = $this->showCreativeUrlImportWithHttpInfo($workspace, $import, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation showCreativeUrlImportWithHttpInfo
+     *
+     * Read a creative URL import
+     *
+     * @param  int $workspace The workspace ID (required)
+     * @param  string $import (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['showCreativeUrlImport'] to see the possible values for this operation
+     *
+     * @throws \Plainrouter\OpenAPI\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Plainrouter\OpenAPI\Model\CreativeUrlImportRead|\Plainrouter\OpenAPI\Model\ErrorMessage|\Plainrouter\OpenAPI\Model\ErrorMessage|\Plainrouter\OpenAPI\Model\GetAuditEvents404Response|\Plainrouter\OpenAPI\Model\ValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function showCreativeUrlImportWithHttpInfo($workspace, $import, string $contentType = self::contentTypes['showCreativeUrlImport'][0])
+    {
+        $request = $this->showCreativeUrlImportRequest($workspace, $import, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Plainrouter\OpenAPI\Model\CreativeUrlImportRead',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Plainrouter\OpenAPI\Model\ErrorMessage',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Plainrouter\OpenAPI\Model\ErrorMessage',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Plainrouter\OpenAPI\Model\GetAuditEvents404Response',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Plainrouter\OpenAPI\Model\ValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Plainrouter\OpenAPI\Model\CreativeUrlImportRead',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Plainrouter\OpenAPI\Model\CreativeUrlImportRead',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Plainrouter\OpenAPI\Model\ErrorMessage',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Plainrouter\OpenAPI\Model\ErrorMessage',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Plainrouter\OpenAPI\Model\GetAuditEvents404Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Plainrouter\OpenAPI\Model\ValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation showCreativeUrlImportAsync
+     *
+     * Read a creative URL import
+     *
+     * @param  int $workspace The workspace ID (required)
+     * @param  string $import (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['showCreativeUrlImport'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function showCreativeUrlImportAsync($workspace, $import, string $contentType = self::contentTypes['showCreativeUrlImport'][0])
+    {
+        return $this->showCreativeUrlImportAsyncWithHttpInfo($workspace, $import, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation showCreativeUrlImportAsyncWithHttpInfo
+     *
+     * Read a creative URL import
+     *
+     * @param  int $workspace The workspace ID (required)
+     * @param  string $import (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['showCreativeUrlImport'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function showCreativeUrlImportAsyncWithHttpInfo($workspace, $import, string $contentType = self::contentTypes['showCreativeUrlImport'][0])
+    {
+        $returnType = '\Plainrouter\OpenAPI\Model\CreativeUrlImportRead';
+        $request = $this->showCreativeUrlImportRequest($workspace, $import, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    $responseBody = (string) $response->getBody();
+                    $apiException = new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        $responseBody
+                    );
+                    \Plainrouter\GeneratedErrorResponses::apply($apiException, $this->client, [
+                        401 => '\Plainrouter\OpenAPI\Model\ErrorMessage',
+                        403 => '\Plainrouter\OpenAPI\Model\ErrorMessage',
+                        404 => '\Plainrouter\OpenAPI\Model\GetAuditEvents404Response',
+                        422 => '\Plainrouter\OpenAPI\Model\ValidationError',
+                    ]);
+                    throw $apiException;
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'showCreativeUrlImport'
+     *
+     * @param  int $workspace The workspace ID (required)
+     * @param  string $import (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['showCreativeUrlImport'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function showCreativeUrlImportRequest($workspace, $import, string $contentType = self::contentTypes['showCreativeUrlImport'][0])
+    {
+
+        // verify the required parameter 'workspace' is set
+        if ($workspace === null || (is_array($workspace) && count($workspace) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace when calling showCreativeUrlImport'
+            );
+        }
+
+        // verify the required parameter 'import' is set
+        if ($import === null || (is_array($import) && count($import) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $import when calling showCreativeUrlImport'
+            );
+        }
+
+
+        $resourcePath = '/workspaces/{workspace}/admin/creatives/imports/{import}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($workspace !== null) {
+            $resourcePath = str_replace(
+                '{workspace}',
+                ObjectSerializer::toPathValue($workspace),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($import !== null) {
+            $resourcePath = str_replace(
+                '{import}',
+                ObjectSerializer::toPathValue($import),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation storeCreative
      *
      * Upload a creative
@@ -1657,7 +2020,7 @@ class CreativeApi
      *
      * @throws \Plainrouter\OpenAPI\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Plainrouter\OpenAPI\Model\CreativeIntakeRead|\Plainrouter\OpenAPI\Model\ErrorMessage|\Plainrouter\OpenAPI\Model\StoreCreative403Response|\Plainrouter\OpenAPI\Model\ApiRouteNotFound|\Plainrouter\OpenAPI\Model\StoreCreative413Response|\Plainrouter\OpenAPI\Model\StoreCreative422Response
+     * @return \Plainrouter\OpenAPI\Model\CreativeUrlImportRead|\Plainrouter\OpenAPI\Model\ErrorMessage|\Plainrouter\OpenAPI\Model\StoreCreative403Response|\Plainrouter\OpenAPI\Model\ApiRouteNotFound|\Plainrouter\OpenAPI\Model\StoreCreative413Response|\Plainrouter\OpenAPI\Model\StoreCreative422Response|\Plainrouter\OpenAPI\Model\StoreCreative413Response
      */
     public function storeCreativeFromUrl($workspace, $store_creative_from_url_request, string $contentType = self::contentTypes['storeCreativeFromUrl'][0])
     {
@@ -1676,7 +2039,7 @@ class CreativeApi
      *
      * @throws \Plainrouter\OpenAPI\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Plainrouter\OpenAPI\Model\CreativeIntakeRead|\Plainrouter\OpenAPI\Model\ErrorMessage|\Plainrouter\OpenAPI\Model\StoreCreative403Response|\Plainrouter\OpenAPI\Model\ApiRouteNotFound|\Plainrouter\OpenAPI\Model\StoreCreative413Response|\Plainrouter\OpenAPI\Model\StoreCreative422Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Plainrouter\OpenAPI\Model\CreativeUrlImportRead|\Plainrouter\OpenAPI\Model\ErrorMessage|\Plainrouter\OpenAPI\Model\StoreCreative403Response|\Plainrouter\OpenAPI\Model\ApiRouteNotFound|\Plainrouter\OpenAPI\Model\StoreCreative413Response|\Plainrouter\OpenAPI\Model\StoreCreative422Response|\Plainrouter\OpenAPI\Model\StoreCreative413Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function storeCreativeFromUrlWithHttpInfo($workspace, $store_creative_from_url_request, string $contentType = self::contentTypes['storeCreativeFromUrl'][0])
     {
@@ -1706,9 +2069,9 @@ class CreativeApi
 
 
             switch($statusCode) {
-                case 201:
+                case 202:
                     return $this->handleResponseWithDataType(
-                        '\Plainrouter\OpenAPI\Model\CreativeIntakeRead',
+                        '\Plainrouter\OpenAPI\Model\CreativeUrlImportRead',
                         $request,
                         $response,
                     );
@@ -1739,6 +2102,12 @@ class CreativeApi
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Plainrouter\OpenAPI\Model\StoreCreative422Response',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\Plainrouter\OpenAPI\Model\StoreCreative413Response',
                         $request,
                         $response,
                     );
@@ -1760,16 +2129,16 @@ class CreativeApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Plainrouter\OpenAPI\Model\CreativeIntakeRead',
+                '\Plainrouter\OpenAPI\Model\CreativeUrlImportRead',
                 $request,
                 $response,
             );
         } catch (ApiException $e) {
             switch ($e->getCode()) {
-                case 201:
+                case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Plainrouter\OpenAPI\Model\CreativeIntakeRead',
+                        '\Plainrouter\OpenAPI\Model\CreativeUrlImportRead',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1810,6 +2179,14 @@ class CreativeApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Plainrouter\OpenAPI\Model\StoreCreative422Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Plainrouter\OpenAPI\Model\StoreCreative413Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1857,7 +2234,7 @@ class CreativeApi
      */
     public function storeCreativeFromUrlAsyncWithHttpInfo($workspace, $store_creative_from_url_request, string $contentType = self::contentTypes['storeCreativeFromUrl'][0])
     {
-        $returnType = '\Plainrouter\OpenAPI\Model\CreativeIntakeRead';
+        $returnType = '\Plainrouter\OpenAPI\Model\CreativeUrlImportRead';
         $request = $this->storeCreativeFromUrlRequest($workspace, $store_creative_from_url_request, $contentType);
 
         return $this->client
@@ -1899,6 +2276,7 @@ class CreativeApi
                         404 => '\Plainrouter\OpenAPI\Model\ApiRouteNotFound',
                         413 => '\Plainrouter\OpenAPI\Model\StoreCreative413Response',
                         422 => '\Plainrouter\OpenAPI\Model\StoreCreative422Response',
+                        429 => '\Plainrouter\OpenAPI\Model\StoreCreative413Response',
                     ]);
                     throw $apiException;
                 }

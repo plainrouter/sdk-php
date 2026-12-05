@@ -28,9 +28,8 @@ final class JsonTransportTest extends TestCase
             'resources' => ['documentation' => 'https://plainrouter.com/docs', 'openapi' => 'https://plainrouter.com/openapi.json'],
         ], JSON_THROW_ON_ERROR);
         $contextBody = $bodyFor('GET', '/agent/context');
-        $fileImportBody = $bodyFor('POST', '/mcp/launcher/import');
         $responses = [];
-        foreach ([$contextBody, $contextBody, $contextBody, $contextBody, $fileImportBody, $fileImportBody, $fileImportBody, $fileImportBody] as $responseBody) {
+        foreach ([$contextBody, $contextBody, $contextBody, $contextBody] as $responseBody) {
             $responses[] = new Response(404, ['Content-Type' => 'application/json'], $responseBody);
         }
         $history = [];
@@ -40,39 +39,28 @@ final class JsonTransportTest extends TestCase
             baseUrl: 'http://127.0.0.1:4567/api/v1',
             httpClient: new HttpClient(['handler' => $stack]),
         );
-        $fileImport = static fn (Client $client, bool $async, bool $withHttpInfo): mixed => match ([$async, $withHttpInfo]) {
-            [false, false] => $client->fileImports->launcherFileImport(new \SplFileObject(__FILE__), '123', '456', \Plainrouter\OpenAPI\Model\DraftBatchMode::DUPLICATE_ADSET),
-            [false, true] => $client->fileImports->launcherFileImportWithHttpInfo(new \SplFileObject(__FILE__), '123', '456', \Plainrouter\OpenAPI\Model\DraftBatchMode::DUPLICATE_ADSET),
-            [true, false] => $client->fileImports->launcherFileImportAsync(new \SplFileObject(__FILE__), '123', '456', \Plainrouter\OpenAPI\Model\DraftBatchMode::DUPLICATE_ADSET)->wait(),
-            [true, true] => $client->fileImports->launcherFileImportAsyncWithHttpInfo(new \SplFileObject(__FILE__), '123', '456', \Plainrouter\OpenAPI\Model\DraftBatchMode::DUPLICATE_ADSET)->wait(),
-        };
         $calls = [
             fn () => $client->agentContext->agentContext(),
             fn () => $client->agentContext->agentContextWithHttpInfo(),
             fn () => $client->agentContext->agentContextAsync()->wait(),
             fn () => $client->agentContext->agentContextAsyncWithHttpInfo()->wait(),
-            fn () => $fileImport($client, false, false),
-            fn () => $fileImport($client, false, true),
-            fn () => $fileImport($client, true, false),
-            fn () => $fileImport($client, true, true),
         ];
 
-        foreach ($calls as $index => $call) {
-            $body = $index < 4 ? $contextBody : $fileImportBody;
+        foreach ($calls as $call) {
             try {
                 $call();
                 $this->fail('A 404 workspace response must remain an ApiException.');
             } catch (ApiException $error) {
                 $this->assertSame(404, $error->getCode());
-                $this->assertSame($body, $error->getResponseBody());
+                $this->assertSame($contextBody, $error->getResponseBody());
                 $model = $error->getResponseObject();
                 $this->assertInstanceOf(\Plainrouter\OpenAPI\Model\ApiRouteNotFound::class, $model);
                 $this->assertSame('api_route_not_found', $model->getError()->getCode());
-                $this->assertSame($index < 4 ? '/agent/context' : '/mcp/launcher/import', $model->getRequest()->getPath());
+                $this->assertSame('/agent/context', $model->getRequest()->getPath());
             }
         }
 
-        $this->assertCount(8, $history);
+        $this->assertCount(4, $history);
         foreach ($history as $entry) {
             $this->assertSame('127.0.0.1', $entry['request']->getUri()->getHost());
         }
@@ -81,10 +69,6 @@ final class JsonTransportTest extends TestCase
             '/api/v1/agent/context',
             '/api/v1/agent/context',
             '/api/v1/agent/context',
-            '/mcp/launcher/import',
-            '/mcp/launcher/import',
-            '/mcp/launcher/import',
-            '/mcp/launcher/import',
         ], array_map(static fn (array $entry): string => $entry['request']->getUri()->getPath(), $history));
     }
 
@@ -101,7 +85,6 @@ final class JsonTransportTest extends TestCase
         ], JSON_THROW_ON_ERROR);
         $cases = [
             ['agentContext', 'agentContext', [], '/agent/context', false],
-            ['fileImports', 'launcherFileImport', [new \SplFileObject(__FILE__), '123', '456', \Plainrouter\OpenAPI\Model\DraftBatchMode::DUPLICATE_ADSET], '/mcp/launcher/import', false],
         ];
         foreach (['getAccountInventory', 'getInventoryMetrics'] as $operation) {
             foreach ([false, true] as $accountMissing) {
@@ -109,7 +92,7 @@ final class JsonTransportTest extends TestCase
             }
         }
         foreach ($cases as [$group, $operation, $arguments, $path, $accountMissing]) {
-            $method = $group === 'fileImports' ? 'POST' : 'GET';
+            $method = 'GET';
             $body = $accountMissing ? '{"message":"Account not found."}' : $bodyFor($method, $path);
             foreach ([true, false] as $httpErrors) {
                 $history = [];
@@ -145,7 +128,7 @@ final class JsonTransportTest extends TestCase
                 $this->assertCount(4, $history);
                 foreach ($history as $entry) {
                     $this->assertSame('127.0.0.1', $entry['request']->getUri()->getHost());
-                    $this->assertSame($group === 'fileImports' ? $path : '/api/v1'.$path, $entry['request']->getUri()->getPath());
+                    $this->assertSame('/api/v1'.$path, $entry['request']->getUri()->getPath());
                     $this->assertSame($method, $entry['request']->getMethod());
                 }
             }
@@ -169,7 +152,6 @@ final class JsonTransportTest extends TestCase
             [null, 'launchPlansIndex', [1], \Plainrouter\OpenAPI\Model\ValidationError::class],
             ['agentContext', 'agentContext', [], \Plainrouter\OpenAPI\Model\ValidationError::class],
             ['actionReads', 'actionsApiDecisionReceipt', [1, 'action-test'], \Plainrouter\OpenAPI\Model\ValidationError::class],
-            ['fileImports', 'launcherFileImport', [new \SplFileObject(__FILE__), '123', '456', \Plainrouter\OpenAPI\Model\DraftBatchMode::DUPLICATE_ADSET], \Plainrouter\OpenAPI\Model\LauncherFileImport422Response::class],
             ['plans', 'launchPlansCopy', [1, 'failed-plan'], \Plainrouter\OpenAPI\Model\LaunchPlansCopy422Response::class],
         ];
         $capture = static function (callable $call): ApiException {
@@ -339,15 +321,7 @@ final class JsonTransportTest extends TestCase
                 'valid' => ['new_daily_budget_minor' => 25000],
             ],
             [
-                'class' => \Plainrouter\OpenAPI\Model\ActionProposalInputActionsInnerAnyOf12Params::class,
-                'action' => 'set_status',
-                'target_type' => 'campaign',
-                'key' => 'status',
-                'value' => 'paused',
-                'valid' => ['status' => 'paused'],
-            ],
-            [
-                'class' => \Plainrouter\OpenAPI\Model\ActionProposalInputActionsInnerAnyOf13Params::class,
+                'class' => \Plainrouter\OpenAPI\Model\ActionProposalInputActionsInnerAnyOf8Params::class,
                 'action' => 'duplicate_ad_with_creative',
                 'target_type' => 'ad',
                 'key' => 'asset_id',
@@ -484,7 +458,7 @@ final class JsonTransportTest extends TestCase
                 $this->assertSame('kept', $sent['client_future_field'], 'Open request objects retain their existing unknown-key handling.');
             }
         }
-        $this->assertCount(3, $history, 'Only documented inputs should reach the HTTP handler.');
+        $this->assertCount(count($paramVariants), $history, 'Only documented inputs should reach the HTTP handler.');
     }
 
     /** @param array<string, mixed> $valid */

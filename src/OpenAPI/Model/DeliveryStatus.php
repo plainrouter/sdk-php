@@ -66,6 +66,8 @@ class DeliveryStatus
 
     public const SKIPPED_DUPLICATE = 'skipped:duplicate';
 
+    public const SKIPPED_LIFECYCLE = 'skipped:lifecycle';
+
     /**
      * Gets allowable values of the enum
      * @return string[]
@@ -84,7 +86,8 @@ class DeliveryStatus
             self::EXPIRED,
             self::SKIPPED_CONSENT,
             self::SKIPPED_NO_DESTINATION,
-            self::SKIPPED_DUPLICATE
+            self::SKIPPED_DUPLICATE,
+            self::SKIPPED_LIFECYCLE
         ];
     }
 }

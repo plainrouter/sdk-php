@@ -131,15 +131,17 @@ class CookieDeclarationApi
      * Read the public cookie declaration
      *
      * @param  string $publishable_key Workspace publishable key from the customer page source; pk_live_ followed by 32 alphanumeric characters. (required)
+     * @param  string|null $result_version Use 2 to retain separate observations for each consent phase. Other values or omission collapse rows whose v1-visible metadata is identical, preferring before_consent when observed in both phases. (optional)
+     * @param  string|null $hostname Optional hostname without a scheme, port, or path. Normalized to lowercase without a trailing dot and independently authorized against this workspace&#39;s domains. Uses a current or pending key of a configured active or pending workspace. Returns only this host&#39;s latest completed scan and documented Plainrouter entries, with unchanged freshness and unknown states. Omit for the workspace-wide embed inventory. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCookieDeclaration'] to see the possible values for this operation
      *
      * @throws \Plainrouter\OpenAPI\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Plainrouter\OpenAPI\Model\CookieDeclaration|\Plainrouter\OpenAPI\Model\GetCookieDeclaration404Response|\Plainrouter\OpenAPI\Model\ErrorMessage
+     * @return \Plainrouter\OpenAPI\Model\CookieDeclaration|\Plainrouter\OpenAPI\Model\GetCookieDeclaration404Response|\Plainrouter\OpenAPI\Model\ValidationError|\Plainrouter\OpenAPI\Model\ErrorMessage|\Plainrouter\OpenAPI\Model\ErrorMessage
      */
-    public function getCookieDeclaration($publishable_key, string $contentType = self::contentTypes['getCookieDeclaration'][0])
+    public function getCookieDeclaration($publishable_key, $result_version = null, $hostname = null, string $contentType = self::contentTypes['getCookieDeclaration'][0])
     {
-        list($response) = $this->getCookieDeclarationWithHttpInfo($publishable_key, $contentType);
+        list($response) = $this->getCookieDeclarationWithHttpInfo($publishable_key, $result_version, $hostname, $contentType);
         return $response;
     }
 
@@ -149,15 +151,17 @@ class CookieDeclarationApi
      * Read the public cookie declaration
      *
      * @param  string $publishable_key Workspace publishable key from the customer page source; pk_live_ followed by 32 alphanumeric characters. (required)
+     * @param  string|null $result_version Use 2 to retain separate observations for each consent phase. Other values or omission collapse rows whose v1-visible metadata is identical, preferring before_consent when observed in both phases. (optional)
+     * @param  string|null $hostname Optional hostname without a scheme, port, or path. Normalized to lowercase without a trailing dot and independently authorized against this workspace&#39;s domains. Uses a current or pending key of a configured active or pending workspace. Returns only this host&#39;s latest completed scan and documented Plainrouter entries, with unchanged freshness and unknown states. Omit for the workspace-wide embed inventory. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCookieDeclaration'] to see the possible values for this operation
      *
      * @throws \Plainrouter\OpenAPI\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Plainrouter\OpenAPI\Model\CookieDeclaration|\Plainrouter\OpenAPI\Model\GetCookieDeclaration404Response|\Plainrouter\OpenAPI\Model\ErrorMessage, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Plainrouter\OpenAPI\Model\CookieDeclaration|\Plainrouter\OpenAPI\Model\GetCookieDeclaration404Response|\Plainrouter\OpenAPI\Model\ValidationError|\Plainrouter\OpenAPI\Model\ErrorMessage|\Plainrouter\OpenAPI\Model\ErrorMessage, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getCookieDeclarationWithHttpInfo($publishable_key, string $contentType = self::contentTypes['getCookieDeclaration'][0])
+    public function getCookieDeclarationWithHttpInfo($publishable_key, $result_version = null, $hostname = null, string $contentType = self::contentTypes['getCookieDeclaration'][0])
     {
-        $request = $this->getCookieDeclarationRequest($publishable_key, $contentType);
+        $request = $this->getCookieDeclarationRequest($publishable_key, $result_version, $hostname, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -195,7 +199,19 @@ class CookieDeclarationApi
                         $request,
                         $response,
                     );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Plainrouter\OpenAPI\Model\ValidationError',
+                        $request,
+                        $response,
+                    );
                 case 429:
+                    return $this->handleResponseWithDataType(
+                        '\Plainrouter\OpenAPI\Model\ErrorMessage',
+                        $request,
+                        $response,
+                    );
+                case 503:
                     return $this->handleResponseWithDataType(
                         '\Plainrouter\OpenAPI\Model\ErrorMessage',
                         $request,
@@ -241,7 +257,23 @@ class CookieDeclarationApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Plainrouter\OpenAPI\Model\ValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Plainrouter\OpenAPI\Model\ErrorMessage',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Plainrouter\OpenAPI\Model\ErrorMessage',
@@ -262,14 +294,16 @@ class CookieDeclarationApi
      * Read the public cookie declaration
      *
      * @param  string $publishable_key Workspace publishable key from the customer page source; pk_live_ followed by 32 alphanumeric characters. (required)
+     * @param  string|null $result_version Use 2 to retain separate observations for each consent phase. Other values or omission collapse rows whose v1-visible metadata is identical, preferring before_consent when observed in both phases. (optional)
+     * @param  string|null $hostname Optional hostname without a scheme, port, or path. Normalized to lowercase without a trailing dot and independently authorized against this workspace&#39;s domains. Uses a current or pending key of a configured active or pending workspace. Returns only this host&#39;s latest completed scan and documented Plainrouter entries, with unchanged freshness and unknown states. Omit for the workspace-wide embed inventory. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCookieDeclaration'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getCookieDeclarationAsync($publishable_key, string $contentType = self::contentTypes['getCookieDeclaration'][0])
+    public function getCookieDeclarationAsync($publishable_key, $result_version = null, $hostname = null, string $contentType = self::contentTypes['getCookieDeclaration'][0])
     {
-        return $this->getCookieDeclarationAsyncWithHttpInfo($publishable_key, $contentType)
+        return $this->getCookieDeclarationAsyncWithHttpInfo($publishable_key, $result_version, $hostname, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -283,15 +317,17 @@ class CookieDeclarationApi
      * Read the public cookie declaration
      *
      * @param  string $publishable_key Workspace publishable key from the customer page source; pk_live_ followed by 32 alphanumeric characters. (required)
+     * @param  string|null $result_version Use 2 to retain separate observations for each consent phase. Other values or omission collapse rows whose v1-visible metadata is identical, preferring before_consent when observed in both phases. (optional)
+     * @param  string|null $hostname Optional hostname without a scheme, port, or path. Normalized to lowercase without a trailing dot and independently authorized against this workspace&#39;s domains. Uses a current or pending key of a configured active or pending workspace. Returns only this host&#39;s latest completed scan and documented Plainrouter entries, with unchanged freshness and unknown states. Omit for the workspace-wide embed inventory. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCookieDeclaration'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getCookieDeclarationAsyncWithHttpInfo($publishable_key, string $contentType = self::contentTypes['getCookieDeclaration'][0])
+    public function getCookieDeclarationAsyncWithHttpInfo($publishable_key, $result_version = null, $hostname = null, string $contentType = self::contentTypes['getCookieDeclaration'][0])
     {
         $returnType = '\Plainrouter\OpenAPI\Model\CookieDeclaration';
-        $request = $this->getCookieDeclarationRequest($publishable_key, $contentType);
+        $request = $this->getCookieDeclarationRequest($publishable_key, $result_version, $hostname, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -328,7 +364,9 @@ class CookieDeclarationApi
                     );
                     \Plainrouter\GeneratedErrorResponses::apply($apiException, $this->client, [
                         404 => '\Plainrouter\OpenAPI\Model\GetCookieDeclaration404Response',
+                        422 => '\Plainrouter\OpenAPI\Model\ValidationError',
                         429 => '\Plainrouter\OpenAPI\Model\ErrorMessage',
+                        503 => '\Plainrouter\OpenAPI\Model\ErrorMessage',
                     ]);
                     throw $apiException;
                 }
@@ -339,12 +377,14 @@ class CookieDeclarationApi
      * Create request for operation 'getCookieDeclaration'
      *
      * @param  string $publishable_key Workspace publishable key from the customer page source; pk_live_ followed by 32 alphanumeric characters. (required)
+     * @param  string|null $result_version Use 2 to retain separate observations for each consent phase. Other values or omission collapse rows whose v1-visible metadata is identical, preferring before_consent when observed in both phases. (optional)
+     * @param  string|null $hostname Optional hostname without a scheme, port, or path. Normalized to lowercase without a trailing dot and independently authorized against this workspace&#39;s domains. Uses a current or pending key of a configured active or pending workspace. Returns only this host&#39;s latest completed scan and documented Plainrouter entries, with unchanged freshness and unknown states. Omit for the workspace-wide embed inventory. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCookieDeclaration'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getCookieDeclarationRequest($publishable_key, string $contentType = self::contentTypes['getCookieDeclaration'][0])
+    public function getCookieDeclarationRequest($publishable_key, $result_version = null, $hostname = null, string $contentType = self::contentTypes['getCookieDeclaration'][0])
     {
 
         // verify the required parameter 'publishable_key' is set
@@ -358,6 +398,14 @@ class CookieDeclarationApi
         }
 
 
+        if ($hostname !== null && strlen($hostname) > 253) {
+            throw new \InvalidArgumentException('invalid length for "$hostname" when calling CookieDeclarationApi.getCookieDeclaration, must be smaller than or equal to 253.');
+        }
+        if ($hostname !== null && strlen($hostname) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$hostname" when calling CookieDeclarationApi.getCookieDeclaration, must be bigger than or equal to 1.');
+        }
+
+
         $resourcePath = '/cookie-declarations/{publishableKey}';
         $formParams = [];
         $queryParams = [];
@@ -365,6 +413,24 @@ class CookieDeclarationApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $result_version,
+            'result_version', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $hostname,
+            'hostname', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
 
 
         // path params

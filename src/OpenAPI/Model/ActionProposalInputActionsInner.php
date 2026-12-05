@@ -59,7 +59,7 @@ class ActionProposalInputActionsInner implements ModelInterface, ArrayAccess, \J
     protected static $openAPITypes = [
         'type' => 'string',
         'target_entity' => '\Plainrouter\OpenAPI\Model\ActionProposalInputActionsInnerAnyOf4TargetEntity',
-        'params' => '\Plainrouter\OpenAPI\Model\ActionProposalInputActionsInnerAnyOf13Params',
+        'params' => '\Plainrouter\OpenAPI\Model\ActionProposalInputActionsInnerAnyOf8Params',
         'rationale' => 'string',
         'idempotency_key' => 'string'
     ];
@@ -256,15 +256,10 @@ class ActionProposalInputActionsInner implements ModelInterface, ArrayAccess, \J
     public const TYPE_DECREASE_BUDGET = 'decrease_budget';
     public const TYPE_PAUSE = 'pause';
     public const TYPE_RESUME = 'resume';
-    public const TYPE_REPLACE_CREATIVE = 'replace_creative';
-    public const TYPE_SHIFT_SPEND = 'shift_spend';
-    public const TYPE_ROLLBACK = 'rollback';
     public const TYPE_CREATE_CAMPAIGN = 'create_campaign';
     public const TYPE_CREATE_AD_SET = 'create_ad_set';
     public const TYPE_CREATE_AD = 'create_ad';
     public const TYPE_UPLOAD_ASSET = 'upload_asset';
-    public const TYPE_ADJUST_BUDGET = 'adjust_budget';
-    public const TYPE_SET_STATUS = 'set_status';
     public const TYPE_DUPLICATE_AD_WITH_CREATIVE = 'duplicate_ad_with_creative';
 
     /**
@@ -279,15 +274,10 @@ class ActionProposalInputActionsInner implements ModelInterface, ArrayAccess, \J
             self::TYPE_DECREASE_BUDGET,
             self::TYPE_PAUSE,
             self::TYPE_RESUME,
-            self::TYPE_REPLACE_CREATIVE,
-            self::TYPE_SHIFT_SPEND,
-            self::TYPE_ROLLBACK,
             self::TYPE_CREATE_CAMPAIGN,
             self::TYPE_CREATE_AD_SET,
             self::TYPE_CREATE_AD,
             self::TYPE_UPLOAD_ASSET,
-            self::TYPE_ADJUST_BUDGET,
-            self::TYPE_SET_STATUS,
             self::TYPE_DUPLICATE_AD_WITH_CREATIVE,
         ];
     }
@@ -453,7 +443,7 @@ class ActionProposalInputActionsInner implements ModelInterface, ArrayAccess, \J
     /**
      * Gets params
      *
-     * @return \Plainrouter\OpenAPI\Model\ActionProposalInputActionsInnerAnyOf13Params
+     * @return \Plainrouter\OpenAPI\Model\ActionProposalInputActionsInnerAnyOf8Params
      */
     public function getParams()
     {
@@ -463,7 +453,7 @@ class ActionProposalInputActionsInner implements ModelInterface, ArrayAccess, \J
     /**
      * Sets params
      *
-     * @param \Plainrouter\OpenAPI\Model\ActionProposalInputActionsInnerAnyOf13Params $params params
+     * @param \Plainrouter\OpenAPI\Model\ActionProposalInputActionsInnerAnyOf8Params $params params
      *
      * @return self
      */

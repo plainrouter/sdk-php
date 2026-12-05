@@ -62,7 +62,7 @@ class GetAccountInventory200Response implements ModelInterface, ArrayAccess, \Js
         'sync' => 'array<string,mixed>',
         'staleness' => 'array<string,mixed>',
         'summary' => '\Plainrouter\OpenAPI\Model\GetAccountInventory200ResponseSummary',
-        'objects' => 'array<string,mixed>[]',
+        'objects' => '\Plainrouter\OpenAPI\Model\GetAccountInventory200ResponseObjectsInner[]',
         'next_cursor' => 'int',
         'truncated' => 'bool',
         'continuation' => 'string'
@@ -474,7 +474,7 @@ class GetAccountInventory200Response implements ModelInterface, ArrayAccess, \Js
     /**
      * Gets objects
      *
-     * @return array<string,mixed>[]
+     * @return \Plainrouter\OpenAPI\Model\GetAccountInventory200ResponseObjectsInner[]
      */
     public function getObjects()
     {
@@ -484,7 +484,7 @@ class GetAccountInventory200Response implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets objects
      *
-     * @param array<string,mixed>[] $objects objects
+     * @param \Plainrouter\OpenAPI\Model\GetAccountInventory200ResponseObjectsInner[] $objects objects
      *
      * @return self
      */

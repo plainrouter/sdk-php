@@ -63,6 +63,7 @@ class ActionReadItemCountedEvidence implements ModelInterface, ArrayAccess, \Jso
         'window' => '\Plainrouter\OpenAPI\Model\ActionReadItemCountedEvidenceWindow',
         'currency' => 'string',
         'currency_note' => 'string',
+        'conversion_definition' => '\Plainrouter\OpenAPI\Model\ActionReadItemCountedEvidenceConversionDefinition',
         'meta_reported' => '\Plainrouter\OpenAPI\Model\ActionReadItemCountedEvidenceMetaReported',
         'counted' => '\Plainrouter\OpenAPI\Model\ActionReadItemCountedEvidenceCounted',
         'coverage' => '\Plainrouter\OpenAPI\Model\ActionReadItemCountedEvidenceCoverage'
@@ -81,6 +82,7 @@ class ActionReadItemCountedEvidence implements ModelInterface, ArrayAccess, \Jso
         'window' => null,
         'currency' => null,
         'currency_note' => null,
+        'conversion_definition' => null,
         'meta_reported' => null,
         'counted' => null,
         'coverage' => null
@@ -97,6 +99,7 @@ class ActionReadItemCountedEvidence implements ModelInterface, ArrayAccess, \Jso
         'window' => true,
         'currency' => true,
         'currency_note' => false,
+        'conversion_definition' => false,
         'meta_reported' => false,
         'counted' => false,
         'coverage' => false
@@ -193,6 +196,7 @@ class ActionReadItemCountedEvidence implements ModelInterface, ArrayAccess, \Jso
         'window' => 'window',
         'currency' => 'currency',
         'currency_note' => 'currency_note',
+        'conversion_definition' => 'conversion_definition',
         'meta_reported' => 'meta_reported',
         'counted' => 'counted',
         'coverage' => 'coverage'
@@ -209,6 +213,7 @@ class ActionReadItemCountedEvidence implements ModelInterface, ArrayAccess, \Jso
         'window' => 'setWindow',
         'currency' => 'setCurrency',
         'currency_note' => 'setCurrencyNote',
+        'conversion_definition' => 'setConversionDefinition',
         'meta_reported' => 'setMetaReported',
         'counted' => 'setCounted',
         'coverage' => 'setCoverage'
@@ -225,6 +230,7 @@ class ActionReadItemCountedEvidence implements ModelInterface, ArrayAccess, \Jso
         'window' => 'getWindow',
         'currency' => 'getCurrency',
         'currency_note' => 'getCurrencyNote',
+        'conversion_definition' => 'getConversionDefinition',
         'meta_reported' => 'getMetaReported',
         'counted' => 'getCounted',
         'coverage' => 'getCoverage'
@@ -292,6 +298,7 @@ class ActionReadItemCountedEvidence implements ModelInterface, ArrayAccess, \Jso
         $this->setIfExists('window', $data ?? [], null);
         $this->setIfExists('currency', $data ?? [], null);
         $this->setIfExists('currency_note', $data ?? [], null);
+        $this->setIfExists('conversion_definition', $data ?? [], null);
         $this->setIfExists('meta_reported', $data ?? [], null);
         $this->setIfExists('counted', $data ?? [], null);
         $this->setIfExists('coverage', $data ?? [], null);
@@ -498,7 +505,7 @@ class ActionReadItemCountedEvidence implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets currency_note
      *
-     * @param string $currency_note currency_note
+     * @param string $currency_note Meta reports inline link clicks and its attributed website purchases; Plainrouter counts arrivals and purchases it recorded, with purchases only from coverage.purchases.since. Money is in major units of the ad account currency; counted values in other currencies are not included.
      *
      * @return self
      */
@@ -508,6 +515,33 @@ class ActionReadItemCountedEvidence implements ModelInterface, ArrayAccess, \Jso
             throw new \InvalidArgumentException('non-nullable currency_note cannot be null');
         }
         $this->container['currency_note'] = $currency_note;
+
+        return $this;
+    }
+
+    /**
+     * Gets conversion_definition
+     *
+     * @return \Plainrouter\OpenAPI\Model\ActionReadItemCountedEvidenceConversionDefinition|null
+     */
+    public function getConversionDefinition()
+    {
+        return $this->container['conversion_definition'];
+    }
+
+    /**
+     * Sets conversion_definition
+     *
+     * @param \Plainrouter\OpenAPI\Model\ActionReadItemCountedEvidenceConversionDefinition|null $conversion_definition conversion_definition
+     *
+     * @return self
+     */
+    public function setConversionDefinition($conversion_definition)
+    {
+        if (is_null($conversion_definition)) {
+            throw new \InvalidArgumentException('non-nullable conversion_definition cannot be null');
+        }
+        $this->container['conversion_definition'] = $conversion_definition;
 
         return $this;
     }

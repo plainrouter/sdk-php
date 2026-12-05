@@ -59,7 +59,8 @@ class ActionReadItemCountedEvidenceCounted implements ModelInterface, ArrayAcces
     protected static $openAPITypes = [
         'arrivals' => 'int',
         'purchase_count' => 'int',
-        'purchase_value' => 'string'
+        'purchase_value' => 'string',
+        'observed_conversions' => 'int'
     ];
 
     /**
@@ -72,7 +73,8 @@ class ActionReadItemCountedEvidenceCounted implements ModelInterface, ArrayAcces
     protected static $openAPIFormats = [
         'arrivals' => null,
         'purchase_count' => null,
-        'purchase_value' => null
+        'purchase_value' => null,
+        'observed_conversions' => null
     ];
 
     /**
@@ -83,7 +85,8 @@ class ActionReadItemCountedEvidenceCounted implements ModelInterface, ArrayAcces
     protected static array $openAPINullables = [
         'arrivals' => true,
         'purchase_count' => true,
-        'purchase_value' => true
+        'purchase_value' => true,
+        'observed_conversions' => true
     ];
 
     /**
@@ -174,7 +177,8 @@ class ActionReadItemCountedEvidenceCounted implements ModelInterface, ArrayAcces
     protected static $attributeMap = [
         'arrivals' => 'arrivals',
         'purchase_count' => 'purchase_count',
-        'purchase_value' => 'purchase_value'
+        'purchase_value' => 'purchase_value',
+        'observed_conversions' => 'observed_conversions'
     ];
 
     /**
@@ -185,7 +189,8 @@ class ActionReadItemCountedEvidenceCounted implements ModelInterface, ArrayAcces
     protected static $setters = [
         'arrivals' => 'setArrivals',
         'purchase_count' => 'setPurchaseCount',
-        'purchase_value' => 'setPurchaseValue'
+        'purchase_value' => 'setPurchaseValue',
+        'observed_conversions' => 'setObservedConversions'
     ];
 
     /**
@@ -196,7 +201,8 @@ class ActionReadItemCountedEvidenceCounted implements ModelInterface, ArrayAcces
     protected static $getters = [
         'arrivals' => 'getArrivals',
         'purchase_count' => 'getPurchaseCount',
-        'purchase_value' => 'getPurchaseValue'
+        'purchase_value' => 'getPurchaseValue',
+        'observed_conversions' => 'getObservedConversions'
     ];
 
     /**
@@ -259,6 +265,7 @@ class ActionReadItemCountedEvidenceCounted implements ModelInterface, ArrayAcces
         $this->setIfExists('arrivals', $data ?? [], null);
         $this->setIfExists('purchase_count', $data ?? [], null);
         $this->setIfExists('purchase_value', $data ?? [], null);
+        $this->setIfExists('observed_conversions', $data ?? [], null);
     }
 
     /**
@@ -410,6 +417,40 @@ class ActionReadItemCountedEvidenceCounted implements ModelInterface, ArrayAcces
             }
         }
         $this->container['purchase_value'] = $purchase_value;
+
+        return $this;
+    }
+
+    /**
+     * Gets observed_conversions
+     *
+     * @return int|null
+     */
+    public function getObservedConversions()
+    {
+        return $this->container['observed_conversions'];
+    }
+
+    /**
+     * Sets observed_conversions
+     *
+     * @param int|null $observed_conversions observed_conversions
+     *
+     * @return self
+     */
+    public function setObservedConversions($observed_conversions)
+    {
+        if (is_null($observed_conversions)) {
+            array_push($this->openAPINullablesSetToNull, 'observed_conversions');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('observed_conversions', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['observed_conversions'] = $observed_conversions;
 
         return $this;
     }

@@ -15,7 +15,7 @@ class GuardedMetaInventoryExposureApi extends \Plainrouter\OpenAPI\Api\MetaInven
         return parent::getAccountInventoryRequest(...func_get_args());
     }
 
-    public function getInventoryMetricsRequest($workspace, $account_id, $start_date = null, $end_date = null, $campaign_id = null, $adset_id = null, $ad_id = null, $include_changes = null, $limit = null, $cursor = null, string $contentType = self::contentTypes['getInventoryMetrics'][0])
+    public function getInventoryMetricsRequest($workspace, $account_id, $start_date = null, $end_date = null, $campaign_id = null, $adset_id = null, $ad_id = null, $include_changes = null, $include_revisions = null, $limit = null, $cursor = null, string $contentType = self::contentTypes['getInventoryMetrics'][0])
     {
         IntegerInputGuard::assertArguments('GET /workspaces/{workspace}/admin/ad-accounts/{account_id}/inventory/metrics', self::class, __FUNCTION__, func_get_args(), null, []);
         return parent::getInventoryMetricsRequest(...func_get_args());

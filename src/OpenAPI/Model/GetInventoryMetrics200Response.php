@@ -57,14 +57,19 @@ class GetInventoryMetrics200Response implements ModelInterface, ArrayAccess, \Js
      * @var string[]
      */
     protected static $openAPITypes = [
+        'coverage' => '\Plainrouter\OpenAPI\Model\GetInventoryMetrics200ResponseCoverage',
+        'basis_note' => 'string',
         'account' => '\Plainrouter\OpenAPI\Model\GetInventoryMetrics200ResponseAccount',
         'sync' => '\Plainrouter\OpenAPI\Model\GetInventoryMetrics200ResponseSync',
         'staleness' => '\Plainrouter\OpenAPI\Model\GetInventoryMetrics200ResponseStaleness',
         'metrics' => '\Plainrouter\OpenAPI\Model\GetInventoryMetrics200ResponseMetricsInner[]',
         'changes' => '\Plainrouter\OpenAPI\Model\GetInventoryMetrics200ResponseChangesInner[]',
-        'effective_range' => '\Plainrouter\OpenAPI\Model\GetInventoryMetrics200ResponseEffectiveRange',
+        'activities' => '\Plainrouter\OpenAPI\Model\GetInventoryMetrics200ResponseActivitiesInner[]',
+        'activity_history' => '\Plainrouter\OpenAPI\Model\GetInventoryMetrics200ResponseCoverageMetaActivity',
+        'effective_range' => '\Plainrouter\OpenAPI\Model\GetInventoryMetrics200ResponseCoverageMetaActivityGapWindow',
         'object_metrics' => '\Plainrouter\OpenAPI\Model\GetInventoryMetrics200ResponseObjectMetricsInner[]',
         'unmatched_arrivals' => 'int',
+        'revisions' => '\Plainrouter\OpenAPI\Model\GetInventoryMetrics200ResponseRevisions',
         'pagination' => 'array<string,\Plainrouter\OpenAPI\Model\GetInventoryMetrics200ResponsePaginationValue>',
         'next_cursor' => 'string'
     ];
@@ -77,14 +82,19 @@ class GetInventoryMetrics200Response implements ModelInterface, ArrayAccess, \Js
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'coverage' => null,
+        'basis_note' => null,
         'account' => null,
         'sync' => null,
         'staleness' => null,
         'metrics' => null,
         'changes' => null,
+        'activities' => null,
+        'activity_history' => null,
         'effective_range' => null,
         'object_metrics' => null,
         'unmatched_arrivals' => null,
+        'revisions' => null,
         'pagination' => null,
         'next_cursor' => null
     ];
@@ -95,14 +105,19 @@ class GetInventoryMetrics200Response implements ModelInterface, ArrayAccess, \Js
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'coverage' => false,
+        'basis_note' => false,
         'account' => false,
         'sync' => false,
         'staleness' => false,
         'metrics' => false,
         'changes' => false,
+        'activities' => false,
+        'activity_history' => true,
         'effective_range' => true,
         'object_metrics' => false,
         'unmatched_arrivals' => true,
+        'revisions' => false,
         'pagination' => false,
         'next_cursor' => true
     ];
@@ -193,14 +208,19 @@ class GetInventoryMetrics200Response implements ModelInterface, ArrayAccess, \Js
      * @var string[]
      */
     protected static $attributeMap = [
+        'coverage' => 'coverage',
+        'basis_note' => 'basis_note',
         'account' => 'account',
         'sync' => 'sync',
         'staleness' => 'staleness',
         'metrics' => 'metrics',
         'changes' => 'changes',
+        'activities' => 'activities',
+        'activity_history' => 'activity_history',
         'effective_range' => 'effective_range',
         'object_metrics' => 'object_metrics',
         'unmatched_arrivals' => 'unmatched_arrivals',
+        'revisions' => 'revisions',
         'pagination' => 'pagination',
         'next_cursor' => 'next_cursor'
     ];
@@ -211,14 +231,19 @@ class GetInventoryMetrics200Response implements ModelInterface, ArrayAccess, \Js
      * @var string[]
      */
     protected static $setters = [
+        'coverage' => 'setCoverage',
+        'basis_note' => 'setBasisNote',
         'account' => 'setAccount',
         'sync' => 'setSync',
         'staleness' => 'setStaleness',
         'metrics' => 'setMetrics',
         'changes' => 'setChanges',
+        'activities' => 'setActivities',
+        'activity_history' => 'setActivityHistory',
         'effective_range' => 'setEffectiveRange',
         'object_metrics' => 'setObjectMetrics',
         'unmatched_arrivals' => 'setUnmatchedArrivals',
+        'revisions' => 'setRevisions',
         'pagination' => 'setPagination',
         'next_cursor' => 'setNextCursor'
     ];
@@ -229,14 +254,19 @@ class GetInventoryMetrics200Response implements ModelInterface, ArrayAccess, \Js
      * @var string[]
      */
     protected static $getters = [
+        'coverage' => 'getCoverage',
+        'basis_note' => 'getBasisNote',
         'account' => 'getAccount',
         'sync' => 'getSync',
         'staleness' => 'getStaleness',
         'metrics' => 'getMetrics',
         'changes' => 'getChanges',
+        'activities' => 'getActivities',
+        'activity_history' => 'getActivityHistory',
         'effective_range' => 'getEffectiveRange',
         'object_metrics' => 'getObjectMetrics',
         'unmatched_arrivals' => 'getUnmatchedArrivals',
+        'revisions' => 'getRevisions',
         'pagination' => 'getPagination',
         'next_cursor' => 'getNextCursor'
     ];
@@ -298,14 +328,19 @@ class GetInventoryMetrics200Response implements ModelInterface, ArrayAccess, \Js
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('coverage', $data ?? [], null);
+        $this->setIfExists('basis_note', $data ?? [], null);
         $this->setIfExists('account', $data ?? [], null);
         $this->setIfExists('sync', $data ?? [], null);
         $this->setIfExists('staleness', $data ?? [], null);
         $this->setIfExists('metrics', $data ?? [], null);
         $this->setIfExists('changes', $data ?? [], null);
+        $this->setIfExists('activities', $data ?? [], null);
+        $this->setIfExists('activity_history', $data ?? [], null);
         $this->setIfExists('effective_range', $data ?? [], null);
         $this->setIfExists('object_metrics', $data ?? [], null);
         $this->setIfExists('unmatched_arrivals', $data ?? [], null);
+        $this->setIfExists('revisions', $data ?? [], null);
         $this->setIfExists('pagination', $data ?? [], null);
         $this->setIfExists('next_cursor', $data ?? [], null);
     }
@@ -337,6 +372,12 @@ class GetInventoryMetrics200Response implements ModelInterface, ArrayAccess, \Js
     {
         $invalidProperties = [];
 
+        if ($this->container['coverage'] === null) {
+            $invalidProperties[] = "'coverage' can't be null";
+        }
+        if ($this->container['basis_note'] === null) {
+            $invalidProperties[] = "'basis_note' can't be null";
+        }
         if ($this->container['account'] === null) {
             $invalidProperties[] = "'account' can't be null";
         }
@@ -351,6 +392,12 @@ class GetInventoryMetrics200Response implements ModelInterface, ArrayAccess, \Js
         }
         if ($this->container['changes'] === null) {
             $invalidProperties[] = "'changes' can't be null";
+        }
+        if ($this->container['activities'] === null) {
+            $invalidProperties[] = "'activities' can't be null";
+        }
+        if ($this->container['activity_history'] === null && !$this->isNullableSetToNull('activity_history')) {
+            $invalidProperties[] = "'activity_history' is required";
         }
         if ($this->container['effective_range'] === null && !$this->isNullableSetToNull('effective_range')) {
             $invalidProperties[] = "'effective_range' is required";
@@ -375,6 +422,60 @@ class GetInventoryMetrics200Response implements ModelInterface, ArrayAccess, \Js
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets coverage
+     *
+     * @return \Plainrouter\OpenAPI\Model\GetInventoryMetrics200ResponseCoverage
+     */
+    public function getCoverage()
+    {
+        return $this->container['coverage'];
+    }
+
+    /**
+     * Sets coverage
+     *
+     * @param \Plainrouter\OpenAPI\Model\GetInventoryMetrics200ResponseCoverage $coverage coverage
+     *
+     * @return self
+     */
+    public function setCoverage($coverage)
+    {
+        if (is_null($coverage)) {
+            throw new \InvalidArgumentException('non-nullable coverage cannot be null');
+        }
+        $this->container['coverage'] = $coverage;
+
+        return $this;
+    }
+
+    /**
+     * Gets basis_note
+     *
+     * @return string
+     */
+    public function getBasisNote()
+    {
+        return $this->container['basis_note'];
+    }
+
+    /**
+     * Sets basis_note
+     *
+     * @param string $basis_note basis_note
+     *
+     * @return self
+     */
+    public function setBasisNote($basis_note)
+    {
+        if (is_null($basis_note)) {
+            throw new \InvalidArgumentException('non-nullable basis_note cannot be null');
+        }
+        $this->container['basis_note'] = $basis_note;
+
+        return $this;
+    }
 
     /**
      * Gets account
@@ -512,9 +613,70 @@ class GetInventoryMetrics200Response implements ModelInterface, ArrayAccess, \Js
     }
 
     /**
+     * Gets activities
+     *
+     * @return \Plainrouter\OpenAPI\Model\GetInventoryMetrics200ResponseActivitiesInner[]
+     */
+    public function getActivities()
+    {
+        return $this->container['activities'];
+    }
+
+    /**
+     * Sets activities
+     *
+     * @param \Plainrouter\OpenAPI\Model\GetInventoryMetrics200ResponseActivitiesInner[] $activities activities
+     *
+     * @return self
+     */
+    public function setActivities($activities)
+    {
+        if (is_null($activities)) {
+            throw new \InvalidArgumentException('non-nullable activities cannot be null');
+        }
+        $this->container['activities'] = $activities;
+
+        return $this;
+    }
+
+    /**
+     * Gets activity_history
+     *
+     * @return \Plainrouter\OpenAPI\Model\GetInventoryMetrics200ResponseCoverageMetaActivity|null
+     */
+    public function getActivityHistory()
+    {
+        return $this->container['activity_history'];
+    }
+
+    /**
+     * Sets activity_history
+     *
+     * @param \Plainrouter\OpenAPI\Model\GetInventoryMetrics200ResponseCoverageMetaActivity|null $activity_history activity_history
+     *
+     * @return self
+     */
+    public function setActivityHistory($activity_history)
+    {
+        if (is_null($activity_history)) {
+            array_push($this->openAPINullablesSetToNull, 'activity_history');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('activity_history', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['activity_history'] = $activity_history;
+
+        return $this;
+    }
+
+    /**
      * Gets effective_range
      *
-     * @return \Plainrouter\OpenAPI\Model\GetInventoryMetrics200ResponseEffectiveRange|null
+     * @return \Plainrouter\OpenAPI\Model\GetInventoryMetrics200ResponseCoverageMetaActivityGapWindow|null
      */
     public function getEffectiveRange()
     {
@@ -524,7 +686,7 @@ class GetInventoryMetrics200Response implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets effective_range
      *
-     * @param \Plainrouter\OpenAPI\Model\GetInventoryMetrics200ResponseEffectiveRange|null $effective_range effective_range
+     * @param \Plainrouter\OpenAPI\Model\GetInventoryMetrics200ResponseCoverageMetaActivityGapWindow|null $effective_range effective_range
      *
      * @return self
      */
@@ -602,6 +764,33 @@ class GetInventoryMetrics200Response implements ModelInterface, ArrayAccess, \Js
             }
         }
         $this->container['unmatched_arrivals'] = $unmatched_arrivals;
+
+        return $this;
+    }
+
+    /**
+     * Gets revisions
+     *
+     * @return \Plainrouter\OpenAPI\Model\GetInventoryMetrics200ResponseRevisions|null
+     */
+    public function getRevisions()
+    {
+        return $this->container['revisions'];
+    }
+
+    /**
+     * Sets revisions
+     *
+     * @param \Plainrouter\OpenAPI\Model\GetInventoryMetrics200ResponseRevisions|null $revisions revisions
+     *
+     * @return self
+     */
+    public function setRevisions($revisions)
+    {
+        if (is_null($revisions)) {
+            throw new \InvalidArgumentException('non-nullable revisions cannot be null');
+        }
+        $this->container['revisions'] = $revisions;
 
         return $this;
     }

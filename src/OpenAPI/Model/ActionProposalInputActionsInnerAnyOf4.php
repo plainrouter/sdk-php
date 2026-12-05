@@ -252,7 +252,7 @@ class ActionProposalInputActionsInnerAnyOf4 implements ModelInterface, ArrayAcce
         return self::$openAPIModelName;
     }
 
-    public const TYPE_REPLACE_CREATIVE = 'replace_creative';
+    public const TYPE_CREATE_CAMPAIGN = 'create_campaign';
 
     /**
      * Gets allowable values of the enum
@@ -262,7 +262,7 @@ class ActionProposalInputActionsInnerAnyOf4 implements ModelInterface, ArrayAcce
     public function getTypeAllowableValues()
     {
         return [
-            self::TYPE_REPLACE_CREATIVE,
+            self::TYPE_CREATE_CAMPAIGN,
         ];
     }
 

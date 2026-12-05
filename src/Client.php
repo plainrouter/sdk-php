@@ -7,29 +7,32 @@ namespace Plainrouter;
 use GuzzleHttp\Client as HttpClient;
 use GuzzleHttp\ClientInterface;
 use InvalidArgumentException;
+use Plainrouter\IntegerInputApis\GuardedActionAuditExportApiApi;
 use Plainrouter\IntegerInputApis\GuardedActionDryRunApiApi;
 use Plainrouter\IntegerInputApis\GuardedActionProposalApiApi;
 use Plainrouter\IntegerInputApis\GuardedActionRuleApiApi;
-use Plainrouter\IntegerInputApis\GuardedAdTestApiApi;
+use Plainrouter\IntegerInputApis\GuardedAttributionRecordApi;
 use Plainrouter\IntegerInputApis\GuardedCookieDeclarationApi;
 use Plainrouter\IntegerInputApis\GuardedCreativeApi;
+use Plainrouter\IntegerInputApis\GuardedCredentialWorkspaceApi;
 use Plainrouter\IntegerInputApis\GuardedLaunchPolicyApi;
 use Plainrouter\IntegerInputApis\GuardedOperationsApi;
-use Plainrouter\IntegerInputApis\GuardedSandboxApi;
+use Plainrouter\IntegerInputApis\GuardedSignalsExportApi;
+use Plainrouter\OpenAPI\Api\ActionAuditExportApiApi;
 use Plainrouter\OpenAPI\Api\ActionDryRunApiApi;
 use Plainrouter\OpenAPI\Api\ActionProposalApiApi;
 use Plainrouter\OpenAPI\Api\ActionReadApiApi;
 use Plainrouter\OpenAPI\Api\ActionRuleApiApi;
-use Plainrouter\OpenAPI\Api\AdTestApiApi;
 use Plainrouter\OpenAPI\Api\AgentContextApi;
+use Plainrouter\OpenAPI\Api\AttributionRecordApi;
 use Plainrouter\OpenAPI\Api\CookieDeclarationApi;
 use Plainrouter\OpenAPI\Api\CreativeApi;
-use Plainrouter\OpenAPI\Api\DraftBatchFileImportApi;
+use Plainrouter\OpenAPI\Api\CredentialWorkspaceApi;
 use Plainrouter\OpenAPI\Api\DeploymentPlanApi;
 use Plainrouter\OpenAPI\Api\LaunchPolicyApi;
 use Plainrouter\OpenAPI\Api\MetaInventoryExposureApi;
 use Plainrouter\OpenAPI\Api\OperationsApi;
-use Plainrouter\OpenAPI\Api\SandboxApi;
+use Plainrouter\OpenAPI\Api\SignalsExportApi;
 use Plainrouter\OpenAPI\Configuration;
 
 /**
@@ -51,15 +54,15 @@ final class Client
 
     public readonly ActionRuleApiApi $actionRules;
 
-    public readonly AdTestApiApi $adTests;
-
     public readonly AgentContextApi $agentContext;
+
+    public readonly AttributionRecordApi $attributionRecords;
+
+    public readonly ActionAuditExportApiApi $auditEvents;
 
     public readonly CookieDeclarationApi $cookieDeclarations;
 
     public readonly CreativeApi $creatives;
-
-    public readonly DraftBatchFileImportApi $fileImports;
 
     public readonly Events $events;
 
@@ -69,14 +72,16 @@ final class Client
 
     public readonly OperationsApi $operations;
 
-    public readonly SandboxApi $sandbox;
-
     public readonly DeploymentPlanApi $plans;
+
+    public readonly SignalsExportApi $signalsExports;
+
+    public readonly CredentialWorkspaceApi $workspaces;
 
     public readonly Configuration $configuration;
 
     /**
-     * @param  string|null  $token  Bearer token required by the operation, or null for the zero-auth sandbox.
+     * @param  string|null  $token  Bearer token required by the operation, or null for zero-auth endpoints.
      * @param  float  $timeout  Request timeout in seconds; ignored when $httpClient is supplied.
      */
     public function __construct(
@@ -101,17 +106,18 @@ final class Client
         $this->actionDryRun = new GuardedActionDryRunApiApi($httpClient, $this->configuration);
         $this->actionReads = new ActionReads($httpClient, $this->configuration);
         $this->actionRules = new GuardedActionRuleApiApi($httpClient, $this->configuration);
-        $this->adTests = new GuardedAdTestApiApi($httpClient, $this->configuration);
         $this->agentContext = new AgentContext($httpClient, $this->configuration);
+        $this->attributionRecords = new GuardedAttributionRecordApi($httpClient, $this->configuration);
+        $this->auditEvents = new GuardedActionAuditExportApiApi($httpClient, $this->configuration);
         $this->cookieDeclarations = new GuardedCookieDeclarationApi($httpClient, $this->configuration);
         $this->creatives = new GuardedCreativeApi($httpClient, $this->configuration);
-        $this->fileImports = new FileImports($httpClient, $this->configuration);
         $this->events = new Events($httpClient, $this->configuration);
         $this->launchPolicies = new GuardedLaunchPolicyApi($httpClient, $this->configuration);
         $this->inventory = new Inventory($httpClient, $this->configuration);
         $this->operations = new GuardedOperationsApi($httpClient, $this->configuration);
-        $this->sandbox = new GuardedSandboxApi($httpClient, $this->configuration);
         $this->plans = new Plans($httpClient, $this->configuration);
+        $this->signalsExports = new GuardedSignalsExportApi($httpClient, $this->configuration);
+        $this->workspaces = new GuardedCredentialWorkspaceApi($httpClient, $this->configuration);
     }
 
     private static function validatedBaseUrl(string $baseUrl): string

@@ -292,6 +292,8 @@ class ActionProposalReadProposalActionsInner implements ModelInterface, ArrayAcc
     public const TYPE_DUPLICATE_AD_WITH_CREATIVE = 'duplicate_ad_with_creative';
     public const TYPE_DUPLICATE_ADSET = 'duplicate_adset';
     public const TYPE_DUPLICATE_AD_WITH_CREATIVE_V2 = 'duplicate_ad_with_creative_v2';
+    public const TYPE_DUPLICATE_CAMPAIGN_TREE = 'duplicate_campaign_tree';
+    public const TYPE_DUPLICATE_AD_SET_TREE = 'duplicate_ad_set_tree';
     public const POLICY_DECISION_ALLOW = 'allow';
     public const POLICY_DECISION_REQUIRE_APPROVAL = 'require_approval';
     public const POLICY_DECISION_BLOCK = 'block';
@@ -320,6 +322,8 @@ class ActionProposalReadProposalActionsInner implements ModelInterface, ArrayAcc
             self::TYPE_DUPLICATE_AD_WITH_CREATIVE,
             self::TYPE_DUPLICATE_ADSET,
             self::TYPE_DUPLICATE_AD_WITH_CREATIVE_V2,
+            self::TYPE_DUPLICATE_CAMPAIGN_TREE,
+            self::TYPE_DUPLICATE_AD_SET_TREE,
         ];
     }
 

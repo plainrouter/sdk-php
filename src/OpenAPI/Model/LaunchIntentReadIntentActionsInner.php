@@ -262,6 +262,8 @@ class LaunchIntentReadIntentActionsInner implements ModelInterface, ArrayAccess,
     public const TYPE_DUPLICATE_AD_WITH_CREATIVE = 'duplicate_ad_with_creative';
     public const TYPE_DUPLICATE_ADSET = 'duplicate_adset';
     public const TYPE_DUPLICATE_AD_WITH_CREATIVE_V2 = 'duplicate_ad_with_creative_v2';
+    public const TYPE_DUPLICATE_CAMPAIGN_TREE = 'duplicate_campaign_tree';
+    public const TYPE_DUPLICATE_AD_SET_TREE = 'duplicate_ad_set_tree';
 
     /**
      * Gets allowable values of the enum
@@ -287,6 +289,8 @@ class LaunchIntentReadIntentActionsInner implements ModelInterface, ArrayAccess,
             self::TYPE_DUPLICATE_AD_WITH_CREATIVE,
             self::TYPE_DUPLICATE_ADSET,
             self::TYPE_DUPLICATE_AD_WITH_CREATIVE_V2,
+            self::TYPE_DUPLICATE_CAMPAIGN_TREE,
+            self::TYPE_DUPLICATE_AD_SET_TREE,
         ];
     }
 

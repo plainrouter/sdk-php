@@ -59,9 +59,15 @@ class CookieDeclarationItem implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $openAPITypes = [
         'name' => 'string',
         'provider_domain' => 'string',
+        'provider_name' => 'string',
+        'duration' => 'string',
+        'type' => 'string',
         'party' => 'string',
         'expiry' => 'string',
-        'purpose' => 'string'
+        'purpose' => 'string',
+        'consent_phase' => 'string',
+        'source' => 'string',
+        'condition' => 'string'
     ];
 
     /**
@@ -74,9 +80,15 @@ class CookieDeclarationItem implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $openAPIFormats = [
         'name' => null,
         'provider_domain' => null,
+        'provider_name' => null,
+        'duration' => null,
+        'type' => null,
         'party' => null,
         'expiry' => null,
-        'purpose' => null
+        'purpose' => null,
+        'consent_phase' => null,
+        'source' => null,
+        'condition' => null
     ];
 
     /**
@@ -87,9 +99,15 @@ class CookieDeclarationItem implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static array $openAPINullables = [
         'name' => false,
         'provider_domain' => false,
+        'provider_name' => true,
+        'duration' => true,
+        'type' => false,
         'party' => false,
         'expiry' => false,
-        'purpose' => true
+        'purpose' => true,
+        'consent_phase' => false,
+        'source' => false,
+        'condition' => true
     ];
 
     /**
@@ -180,9 +198,15 @@ class CookieDeclarationItem implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $attributeMap = [
         'name' => 'name',
         'provider_domain' => 'provider_domain',
+        'provider_name' => 'provider_name',
+        'duration' => 'duration',
+        'type' => 'type',
         'party' => 'party',
         'expiry' => 'expiry',
-        'purpose' => 'purpose'
+        'purpose' => 'purpose',
+        'consent_phase' => 'consent_phase',
+        'source' => 'source',
+        'condition' => 'condition'
     ];
 
     /**
@@ -193,9 +217,15 @@ class CookieDeclarationItem implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $setters = [
         'name' => 'setName',
         'provider_domain' => 'setProviderDomain',
+        'provider_name' => 'setProviderName',
+        'duration' => 'setDuration',
+        'type' => 'setType',
         'party' => 'setParty',
         'expiry' => 'setExpiry',
-        'purpose' => 'setPurpose'
+        'purpose' => 'setPurpose',
+        'consent_phase' => 'setConsentPhase',
+        'source' => 'setSource',
+        'condition' => 'setCondition'
     ];
 
     /**
@@ -206,9 +236,15 @@ class CookieDeclarationItem implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $getters = [
         'name' => 'getName',
         'provider_domain' => 'getProviderDomain',
+        'provider_name' => 'getProviderName',
+        'duration' => 'getDuration',
+        'type' => 'getType',
         'party' => 'getParty',
         'expiry' => 'getExpiry',
-        'purpose' => 'getPurpose'
+        'purpose' => 'getPurpose',
+        'consent_phase' => 'getConsentPhase',
+        'source' => 'getSource',
+        'condition' => 'getCondition'
     ];
 
     /**
@@ -252,8 +288,30 @@ class CookieDeclarationItem implements ModelInterface, ArrayAccess, \JsonSeriali
         return self::$openAPIModelName;
     }
 
+    public const TYPE_COOKIE = 'cookie';
+    public const TYPE_LOCAL_STORAGE = 'local_storage';
+    public const TYPE_SESSION_STORAGE = 'session_storage';
     public const PARTY_FIRST = 'first';
     public const PARTY_THIRD = 'third';
+    public const CONSENT_PHASE_BEFORE_CONSENT = 'before_consent';
+    public const CONSENT_PHASE_AFTER_ACCEPT = 'after_accept';
+    public const CONSENT_PHASE_WHEN_ALLOWED = 'when_allowed';
+    public const SOURCE_SCAN = 'scan';
+    public const SOURCE_PLAINROUTER = 'plainrouter';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getTypeAllowableValues()
+    {
+        return [
+            self::TYPE_COOKIE,
+            self::TYPE_LOCAL_STORAGE,
+            self::TYPE_SESSION_STORAGE,
+        ];
+    }
 
     /**
      * Gets allowable values of the enum
@@ -265,6 +323,33 @@ class CookieDeclarationItem implements ModelInterface, ArrayAccess, \JsonSeriali
         return [
             self::PARTY_FIRST,
             self::PARTY_THIRD,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getConsentPhaseAllowableValues()
+    {
+        return [
+            self::CONSENT_PHASE_BEFORE_CONSENT,
+            self::CONSENT_PHASE_AFTER_ACCEPT,
+            self::CONSENT_PHASE_WHEN_ALLOWED,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getSourceAllowableValues()
+    {
+        return [
+            self::SOURCE_SCAN,
+            self::SOURCE_PLAINROUTER,
         ];
     }
 
@@ -285,9 +370,15 @@ class CookieDeclarationItem implements ModelInterface, ArrayAccess, \JsonSeriali
     {
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('provider_domain', $data ?? [], null);
+        $this->setIfExists('provider_name', $data ?? [], null);
+        $this->setIfExists('duration', $data ?? [], null);
+        $this->setIfExists('type', $data ?? [], null);
         $this->setIfExists('party', $data ?? [], null);
         $this->setIfExists('expiry', $data ?? [], null);
         $this->setIfExists('purpose', $data ?? [], null);
+        $this->setIfExists('consent_phase', $data ?? [], null);
+        $this->setIfExists('source', $data ?? [], null);
+        $this->setIfExists('condition', $data ?? [], null);
     }
 
     /**
@@ -323,6 +414,15 @@ class CookieDeclarationItem implements ModelInterface, ArrayAccess, \JsonSeriali
         if ($this->container['provider_domain'] === null) {
             $invalidProperties[] = "'provider_domain' can't be null";
         }
+        $allowedValues = $this->getTypeAllowableValues();
+        if (!is_null($this->container['type']) && !in_array($this->container['type'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'type', must be one of '%s'",
+                $this->container['type'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         if ($this->container['party'] === null) {
             $invalidProperties[] = "'party' can't be null";
         }
@@ -340,6 +440,33 @@ class CookieDeclarationItem implements ModelInterface, ArrayAccess, \JsonSeriali
         }
         if ($this->container['purpose'] === null && !$this->isNullableSetToNull('purpose')) {
             $invalidProperties[] = "'purpose' is required";
+        }
+        if ($this->container['consent_phase'] === null) {
+            $invalidProperties[] = "'consent_phase' can't be null";
+        }
+        $allowedValues = $this->getConsentPhaseAllowableValues();
+        if (!is_null($this->container['consent_phase']) && !in_array($this->container['consent_phase'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'consent_phase', must be one of '%s'",
+                $this->container['consent_phase'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if ($this->container['source'] === null) {
+            $invalidProperties[] = "'source' can't be null";
+        }
+        $allowedValues = $this->getSourceAllowableValues();
+        if (!is_null($this->container['source']) && !in_array($this->container['source'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'source', must be one of '%s'",
+                $this->container['source'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if ($this->container['condition'] === null && !$this->isNullableSetToNull('condition')) {
+            $invalidProperties[] = "'condition' is required";
         }
         return $invalidProperties;
     }
@@ -411,6 +538,111 @@ class CookieDeclarationItem implements ModelInterface, ArrayAccess, \JsonSeriali
     }
 
     /**
+     * Gets provider_name
+     *
+     * @return string|null
+     */
+    public function getProviderName()
+    {
+        return $this->container['provider_name'];
+    }
+
+    /**
+     * Sets provider_name
+     *
+     * @param string|null $provider_name Hostname projection only: catalog provider name or Plainrouter; null means use provider_domain.
+     *
+     * @return self
+     */
+    public function setProviderName($provider_name)
+    {
+        if (is_null($provider_name)) {
+            array_push($this->openAPINullablesSetToNull, 'provider_name');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('provider_name', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['provider_name'] = $provider_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets duration
+     *
+     * @return string|null
+     */
+    public function getDuration()
+    {
+        return $this->container['duration'];
+    }
+
+    /**
+     * Sets duration
+     *
+     * @param string|null $duration Hostname projection only: observed session/persistent state wins over catalog retention. Observed session cookies use Session; persistent cookies reject session-only catalog retention. Otherwise catalog retention or documented Plainrouter/storage duration. Null when unknown; expiry remains the observed date or legacy description.
+     *
+     * @return self
+     */
+    public function setDuration($duration)
+    {
+        if (is_null($duration)) {
+            array_push($this->openAPINullablesSetToNull, 'duration');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('duration', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['duration'] = $duration;
+
+        return $this;
+    }
+
+    /**
+     * Gets type
+     *
+     * @return string|null
+     */
+    public function getType()
+    {
+        return $this->container['type'];
+    }
+
+    /**
+     * Sets type
+     *
+     * @param string|null $type Hostname projection only: distinguishes HTTP cookies, local storage and session storage.
+     *
+     * @return self
+     */
+    public function setType($type)
+    {
+        if (is_null($type)) {
+            throw new \InvalidArgumentException('non-nullable type cannot be null');
+        }
+        $allowedValues = $this->getTypeAllowableValues();
+        if (!in_array($type, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'type', must be one of '%s'",
+                    $type,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['type'] = $type;
+
+        return $this;
+    }
+
+    /**
      * Gets party
      *
      * @return string
@@ -460,7 +692,7 @@ class CookieDeclarationItem implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets expiry
      *
-     * @param string $expiry Observed UTC expiry date, Session, or Until removed.
+     * @param string $expiry Observed UTC expiry date, Session, Until removed, or a documented conditional duration.
      *
      * @return self
      */
@@ -504,6 +736,114 @@ class CookieDeclarationItem implements ModelInterface, ArrayAccess, \JsonSeriali
             }
         }
         $this->container['purpose'] = $purpose;
+
+        return $this;
+    }
+
+    /**
+     * Gets consent_phase
+     *
+     * @return string
+     */
+    public function getConsentPhase()
+    {
+        return $this->container['consent_phase'];
+    }
+
+    /**
+     * Sets consent_phase
+     *
+     * @param string $consent_phase Scan observations use before_consent or after_accept; missing or invalid phases default to before_consent. Only documented transmission-gated Plainrouter entries use when_allowed, depending on the applicable consent policy.
+     *
+     * @return self
+     */
+    public function setConsentPhase($consent_phase)
+    {
+        if (is_null($consent_phase)) {
+            throw new \InvalidArgumentException('non-nullable consent_phase cannot be null');
+        }
+        $allowedValues = $this->getConsentPhaseAllowableValues();
+        if (!in_array($consent_phase, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'consent_phase', must be one of '%s'",
+                    $consent_phase,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['consent_phase'] = $consent_phase;
+
+        return $this;
+    }
+
+    /**
+     * Gets source
+     *
+     * @return string
+     */
+    public function getSource()
+    {
+        return $this->container['source'];
+    }
+
+    /**
+     * Sets source
+     *
+     * @param string $source source
+     *
+     * @return self
+     */
+    public function setSource($source)
+    {
+        if (is_null($source)) {
+            throw new \InvalidArgumentException('non-nullable source cannot be null');
+        }
+        $allowedValues = $this->getSourceAllowableValues();
+        if (!in_array($source, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'source', must be one of '%s'",
+                    $source,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['source'] = $source;
+
+        return $this;
+    }
+
+    /**
+     * Gets condition
+     *
+     * @return string|null
+     */
+    public function getCondition()
+    {
+        return $this->container['condition'];
+    }
+
+    /**
+     * Sets condition
+     *
+     * @param string|null $condition Conditions under which a documented Plainrouter entry is used.
+     *
+     * @return self
+     */
+    public function setCondition($condition)
+    {
+        if (is_null($condition)) {
+            array_push($this->openAPINullablesSetToNull, 'condition');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('condition', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['condition'] = $condition;
 
         return $this;
     }

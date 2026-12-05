@@ -237,6 +237,7 @@ class ActionReadItemProposer implements ModelInterface, ArrayAccess, \JsonSerial
     public const TYPE_USER = 'user';
     public const TYPE_AGENT = 'agent';
     public const TYPE_SYSTEM = 'system';
+    public const TYPE_AUTOMATION = 'automation';
 
     /**
      * Gets allowable values of the enum
@@ -249,6 +250,7 @@ class ActionReadItemProposer implements ModelInterface, ArrayAccess, \JsonSerial
             self::TYPE_USER,
             self::TYPE_AGENT,
             self::TYPE_SYSTEM,
+            self::TYPE_AUTOMATION,
         ];
     }
 
@@ -375,7 +377,7 @@ class ActionReadItemProposer implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets name
      *
-     * @param string|null $name PlainRouter for a system proposer; omitted for people and agents.
+     * @param string|null $name Plainrouter for a system proposer; omitted for people and agents.
      *
      * @return self
      */

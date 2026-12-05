@@ -33,6 +33,12 @@ class GuardedCreativeApi extends \Plainrouter\OpenAPI\Api\CreativeApi
         return parent::launchCreativesStatusRequest(...func_get_args());
     }
 
+    public function showCreativeUrlImportRequest($workspace, $import, string $contentType = self::contentTypes['showCreativeUrlImport'][0])
+    {
+        IntegerInputGuard::assertArguments('GET /workspaces/{workspace}/admin/creatives/imports/{import}', self::class, __FUNCTION__, func_get_args(), null, []);
+        return parent::showCreativeUrlImportRequest(...func_get_args());
+    }
+
     public function launchCreativesShowRequest($workspace, $creative, string $contentType = self::contentTypes['launchCreativesShow'][0])
     {
         IntegerInputGuard::assertArguments('GET /workspaces/{workspace}/admin/creatives/{creative}', self::class, __FUNCTION__, func_get_args(), null, []);

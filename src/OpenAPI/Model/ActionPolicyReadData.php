@@ -60,8 +60,11 @@ class ActionPolicyReadData implements ModelInterface, ArrayAccess, \JsonSerializ
         'id' => 'int',
         'workspace_id' => 'int',
         'execution_mode' => 'string',
+        'agent_mode' => 'string',
+        'auto_permissions' => '\Plainrouter\OpenAPI\Model\ActionPolicyReadDataAutoPermissions',
         'outcome_check_after_hours' => 'int',
-        'anomaly_threshold_percent' => 'string'
+        'anomaly_threshold_percent' => 'string',
+        'account_policy' => '\Plainrouter\OpenAPI\Model\ActionPolicyReadDataAccountPolicy'
     ];
 
     /**
@@ -75,8 +78,11 @@ class ActionPolicyReadData implements ModelInterface, ArrayAccess, \JsonSerializ
         'id' => null,
         'workspace_id' => null,
         'execution_mode' => null,
+        'agent_mode' => null,
+        'auto_permissions' => null,
         'outcome_check_after_hours' => null,
-        'anomaly_threshold_percent' => null
+        'anomaly_threshold_percent' => null,
+        'account_policy' => null
     ];
 
     /**
@@ -88,8 +94,11 @@ class ActionPolicyReadData implements ModelInterface, ArrayAccess, \JsonSerializ
         'id' => true,
         'workspace_id' => false,
         'execution_mode' => false,
+        'agent_mode' => false,
+        'auto_permissions' => false,
         'outcome_check_after_hours' => false,
-        'anomaly_threshold_percent' => false
+        'anomaly_threshold_percent' => false,
+        'account_policy' => false
     ];
 
     /**
@@ -181,8 +190,11 @@ class ActionPolicyReadData implements ModelInterface, ArrayAccess, \JsonSerializ
         'id' => 'id',
         'workspace_id' => 'workspace_id',
         'execution_mode' => 'execution_mode',
+        'agent_mode' => 'agent_mode',
+        'auto_permissions' => 'auto_permissions',
         'outcome_check_after_hours' => 'outcome_check_after_hours',
-        'anomaly_threshold_percent' => 'anomaly_threshold_percent'
+        'anomaly_threshold_percent' => 'anomaly_threshold_percent',
+        'account_policy' => 'account_policy'
     ];
 
     /**
@@ -194,8 +206,11 @@ class ActionPolicyReadData implements ModelInterface, ArrayAccess, \JsonSerializ
         'id' => 'setId',
         'workspace_id' => 'setWorkspaceId',
         'execution_mode' => 'setExecutionMode',
+        'agent_mode' => 'setAgentMode',
+        'auto_permissions' => 'setAutoPermissions',
         'outcome_check_after_hours' => 'setOutcomeCheckAfterHours',
-        'anomaly_threshold_percent' => 'setAnomalyThresholdPercent'
+        'anomaly_threshold_percent' => 'setAnomalyThresholdPercent',
+        'account_policy' => 'setAccountPolicy'
     ];
 
     /**
@@ -207,8 +222,11 @@ class ActionPolicyReadData implements ModelInterface, ArrayAccess, \JsonSerializ
         'id' => 'getId',
         'workspace_id' => 'getWorkspaceId',
         'execution_mode' => 'getExecutionMode',
+        'agent_mode' => 'getAgentMode',
+        'auto_permissions' => 'getAutoPermissions',
         'outcome_check_after_hours' => 'getOutcomeCheckAfterHours',
-        'anomaly_threshold_percent' => 'getAnomalyThresholdPercent'
+        'anomaly_threshold_percent' => 'getAnomalyThresholdPercent',
+        'account_policy' => 'getAccountPolicy'
     ];
 
     /**
@@ -253,7 +271,11 @@ class ActionPolicyReadData implements ModelInterface, ArrayAccess, \JsonSerializ
     }
 
     public const EXECUTION_MODE_ASK = 'ask';
+    public const EXECUTION_MODE_AUTO = 'auto';
     public const EXECUTION_MODE_FULL = 'full';
+    public const AGENT_MODE_ASK = 'ask';
+    public const AGENT_MODE_AUTO = 'auto';
+    public const AGENT_MODE_FULL = 'full';
 
     /**
      * Gets allowable values of the enum
@@ -264,7 +286,22 @@ class ActionPolicyReadData implements ModelInterface, ArrayAccess, \JsonSerializ
     {
         return [
             self::EXECUTION_MODE_ASK,
+            self::EXECUTION_MODE_AUTO,
             self::EXECUTION_MODE_FULL,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getAgentModeAllowableValues()
+    {
+        return [
+            self::AGENT_MODE_ASK,
+            self::AGENT_MODE_AUTO,
+            self::AGENT_MODE_FULL,
         ];
     }
 
@@ -286,8 +323,11 @@ class ActionPolicyReadData implements ModelInterface, ArrayAccess, \JsonSerializ
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('workspace_id', $data ?? [], null);
         $this->setIfExists('execution_mode', $data ?? [], null);
+        $this->setIfExists('agent_mode', $data ?? [], null);
+        $this->setIfExists('auto_permissions', $data ?? [], null);
         $this->setIfExists('outcome_check_after_hours', $data ?? [], null);
         $this->setIfExists('anomaly_threshold_percent', $data ?? [], null);
+        $this->setIfExists('account_policy', $data ?? [], null);
     }
 
     /**
@@ -335,6 +375,21 @@ class ActionPolicyReadData implements ModelInterface, ArrayAccess, \JsonSerializ
             );
         }
 
+        if ($this->container['agent_mode'] === null) {
+            $invalidProperties[] = "'agent_mode' can't be null";
+        }
+        $allowedValues = $this->getAgentModeAllowableValues();
+        if (!is_null($this->container['agent_mode']) && !in_array($this->container['agent_mode'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'agent_mode', must be one of '%s'",
+                $this->container['agent_mode'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if ($this->container['auto_permissions'] === null) {
+            $invalidProperties[] = "'auto_permissions' can't be null";
+        }
         if ($this->container['outcome_check_after_hours'] === null) {
             $invalidProperties[] = "'outcome_check_after_hours' can't be null";
         }
@@ -455,6 +510,70 @@ class ActionPolicyReadData implements ModelInterface, ArrayAccess, \JsonSerializ
     }
 
     /**
+     * Gets agent_mode
+     *
+     * @return string
+     */
+    public function getAgentMode()
+    {
+        return $this->container['agent_mode'];
+    }
+
+    /**
+     * Sets agent_mode
+     *
+     * @param string $agent_mode agent_mode
+     *
+     * @return self
+     */
+    public function setAgentMode($agent_mode)
+    {
+        if (is_null($agent_mode)) {
+            throw new \InvalidArgumentException('non-nullable agent_mode cannot be null');
+        }
+        $allowedValues = $this->getAgentModeAllowableValues();
+        if (!in_array($agent_mode, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'agent_mode', must be one of '%s'",
+                    $agent_mode,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['agent_mode'] = $agent_mode;
+
+        return $this;
+    }
+
+    /**
+     * Gets auto_permissions
+     *
+     * @return \Plainrouter\OpenAPI\Model\ActionPolicyReadDataAutoPermissions
+     */
+    public function getAutoPermissions()
+    {
+        return $this->container['auto_permissions'];
+    }
+
+    /**
+     * Sets auto_permissions
+     *
+     * @param \Plainrouter\OpenAPI\Model\ActionPolicyReadDataAutoPermissions $auto_permissions auto_permissions
+     *
+     * @return self
+     */
+    public function setAutoPermissions($auto_permissions)
+    {
+        if (is_null($auto_permissions)) {
+            throw new \InvalidArgumentException('non-nullable auto_permissions cannot be null');
+        }
+        $this->container['auto_permissions'] = $auto_permissions;
+
+        return $this;
+    }
+
+    /**
      * Gets outcome_check_after_hours
      *
      * @return int
@@ -504,6 +623,33 @@ class ActionPolicyReadData implements ModelInterface, ArrayAccess, \JsonSerializ
             throw new \InvalidArgumentException('non-nullable anomaly_threshold_percent cannot be null');
         }
         $this->container['anomaly_threshold_percent'] = $anomaly_threshold_percent;
+
+        return $this;
+    }
+
+    /**
+     * Gets account_policy
+     *
+     * @return \Plainrouter\OpenAPI\Model\ActionPolicyReadDataAccountPolicy|null
+     */
+    public function getAccountPolicy()
+    {
+        return $this->container['account_policy'];
+    }
+
+    /**
+     * Sets account_policy
+     *
+     * @param \Plainrouter\OpenAPI\Model\ActionPolicyReadDataAccountPolicy|null $account_policy account_policy
+     *
+     * @return self
+     */
+    public function setAccountPolicy($account_policy)
+    {
+        if (is_null($account_policy)) {
+            throw new \InvalidArgumentException('non-nullable account_policy cannot be null');
+        }
+        $this->container['account_policy'] = $account_policy;
 
         return $this;
     }

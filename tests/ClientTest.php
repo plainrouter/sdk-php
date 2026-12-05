@@ -14,25 +14,28 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Plainrouter\Client;
 use Plainrouter\Events;
+use Plainrouter\OpenAPI\Api\ActionAuditExportApiApi;
 use Plainrouter\OpenAPI\Api\ActionDryRunApiApi;
 use Plainrouter\OpenAPI\Api\ActionProposalApiApi;
 use Plainrouter\OpenAPI\Api\ActionReadApiApi;
 use Plainrouter\OpenAPI\Api\ActionRuleApiApi;
-use Plainrouter\OpenAPI\Api\AdTestApiApi;
 use Plainrouter\OpenAPI\Api\AgentContextApi;
+use Plainrouter\OpenAPI\Api\AttributionRecordApi;
 use Plainrouter\OpenAPI\Api\CookieDeclarationApi;
 use Plainrouter\OpenAPI\Api\CreativeApi;
-use Plainrouter\OpenAPI\Api\DraftBatchFileImportApi;
+use Plainrouter\OpenAPI\Api\CredentialWorkspaceApi;
 use Plainrouter\OpenAPI\Api\DeploymentPlanApi;
 use Plainrouter\OpenAPI\Api\EventApi;
 use Plainrouter\OpenAPI\Api\LaunchPolicyApi;
 use Plainrouter\OpenAPI\Api\MetaInventoryExposureApi;
 use Plainrouter\OpenAPI\Api\OperationsApi;
-use Plainrouter\OpenAPI\Api\SandboxApi;
+use Plainrouter\OpenAPI\Api\SignalsExportApi;
 use Plainrouter\OpenAPI\ApiException;
 use Plainrouter\OpenAPI\Model\ActionPolicyRead;
 use Plainrouter\OpenAPI\Model\CreateEvent202Response;
-use Plainrouter\OpenAPI\Model\GetSandbox200Response;
+use Plainrouter\OpenAPI\Model\CreativeUrlImportRead;
+use Plainrouter\OpenAPI\Model\StoreCreativeFromUrlRequest;
+use Plainrouter\OpenAPI\Model\StoreCreativeFromUrlRequestTags;
 use Plainrouter\OpenAPI\ObjectSerializer;
 use Plainrouter\Version;
 use Psr\Http\Message\RequestInterface;
@@ -49,62 +52,6 @@ final class ClientTest extends TestCase
     /** @var list<array{request: RequestInterface}> */
     private array $history = [];
 
-    public function test_launcher_import_routes_every_base_and_call_mode_on_loopback(): void
-    {
-        $rows = [
-            [null, '/mcp/launcher/import'],
-            ['https://proxy.example/api/v1', '/mcp/launcher/import'],
-            ['https://proxy.example/api/v1/', '/mcp/launcher/import'],
-            ['https://proxy.example/prefix/api/v1', '/prefix/mcp/launcher/import'],
-            ['https://proxy.example/api/v1beta', '/api/v1beta/mcp/launcher/import'],
-            ['https://proxy.example/api/v1/inner', '/api/v1/inner/mcp/launcher/import'],
-            ['http://127.0.0.1:8080', '/mcp/launcher/import'],
-        ];
-        // A separate PHP process captures real HTTP; the middleware redirects every logical host.
-        $script = <<<'PHP'
-$server = stream_socket_server('tcp://127.0.0.1:0');
-echo stream_socket_get_name($server, false), "\n";
-fflush(STDOUT);
-for ($i = 0; $i < 4; $i++) {
-    $socket = stream_socket_accept($server, 10);
-    $first = fgets($socket);
-    $length = 0;
-    while (($line = fgets($socket)) !== "\r\n") {
-        if (stripos($line, 'Content-Length:') === 0) $length = (int) trim(substr($line, 15));
-    }
-    while ($length > 0) $length -= strlen(fread($socket, $length));
-    $body = '{"message":"Unauthenticated."}';
-    fwrite($socket, "HTTP/1.1 401 Unauthorized\r\nContent-Type: application/json\r\nContent-Length: ".strlen($body)."\r\nConnection: close\r\n\r\n".$body);
-    fclose($socket);
-    echo explode(' ', $first)[1], "\n";
-    fflush(STDOUT);
-}
-fclose($server);
-PHP;
-        foreach ($rows as [$base, $expected]) {
-            $process = proc_open([PHP_BINARY, '-r', $script], [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
-            $this->assertIsResource($process);
-            $address = trim(fgets($pipes[1]));
-            $stack = HandlerStack::create();
-            $stack->push(Middleware::mapRequest(static function (RequestInterface $request) use ($address): RequestInterface {
-                [$host, $port] = explode(':', $address);
-                return $request->withUri($request->getUri()->withScheme('http')->withHost($host)->withPort((int) $port));
-            }));
-            $client = new Client(baseUrl: $base ?? Client::DEFAULT_BASE_URL, httpClient: new HttpClient(['handler' => $stack, 'proxy' => '', 'http_errors' => false, 'expect' => false]));
-            try {
-                foreach (['launcherFileImport', 'launcherFileImportWithHttpInfo', 'launcherFileImportAsync', 'launcherFileImportAsyncWithHttpInfo'] as $method) {
-                    $result = $client->fileImports->$method(new \SplFileObject(__FILE__), '123', '456', \Plainrouter\OpenAPI\Model\DraftBatchMode::DUPLICATE_ADSET);
-                    if ($result instanceof \GuzzleHttp\Promise\PromiseInterface) $result->wait();
-                    $this->assertSame($expected, trim(fgets($pipes[1])), $base ?? 'default');
-                }
-            } finally {
-                foreach ($pipes as $pipe) fclose($pipe);
-                proc_terminate($process);
-                proc_close($process);
-            }
-        }
-    }
-
     public function test_exposes_service_groups_and_the_configuration(): void
     {
         $properties = array_map(
@@ -118,18 +65,19 @@ PHP;
             'actionDryRun',
             'actionReads',
             'actionRules',
-            'adTests',
             'agentContext',
+            'attributionRecords',
+            'auditEvents',
             'configuration',
             'cookieDeclarations',
             'creatives',
             'events',
-            'fileImports',
             'inventory',
             'launchPolicies',
             'operations',
             'plans',
-            'sandbox',
+            'signalsExports',
+            'workspaces',
         ];
         sort($expectedProperties);
         $this->assertSame($expectedProperties, $properties);
@@ -139,17 +87,18 @@ PHP;
         $this->assertInstanceOf(ActionDryRunApiApi::class, $client->actionDryRun);
         $this->assertInstanceOf(ActionReadApiApi::class, $client->actionReads);
         $this->assertInstanceOf(ActionRuleApiApi::class, $client->actionRules);
-        $this->assertInstanceOf(AdTestApiApi::class, $client->adTests);
         $this->assertInstanceOf(AgentContextApi::class, $client->agentContext);
+        $this->assertInstanceOf(AttributionRecordApi::class, $client->attributionRecords);
+        $this->assertInstanceOf(ActionAuditExportApiApi::class, $client->auditEvents);
         $this->assertInstanceOf(CookieDeclarationApi::class, $client->cookieDeclarations);
         $this->assertInstanceOf(CreativeApi::class, $client->creatives);
-        $this->assertInstanceOf(DraftBatchFileImportApi::class, $client->fileImports);
         $this->assertInstanceOf(EventApi::class, $client->events);
         $this->assertInstanceOf(MetaInventoryExposureApi::class, $client->inventory);
         $this->assertInstanceOf(LaunchPolicyApi::class, $client->launchPolicies);
         $this->assertInstanceOf(OperationsApi::class, $client->operations);
-        $this->assertInstanceOf(SandboxApi::class, $client->sandbox);
         $this->assertInstanceOf(DeploymentPlanApi::class, $client->plans);
+        $this->assertInstanceOf(SignalsExportApi::class, $client->signalsExports);
+        $this->assertInstanceOf(CredentialWorkspaceApi::class, $client->workspaces);
     }
 
     public function test_exposes_the_signed_contract_operations(): void
@@ -194,17 +143,14 @@ PHP;
             ['actionsRulesIndex', 'actionsRulesShow', 'actionsRulesStore', 'actionsRulesUpdate'],
             $this->operationNames(ActionRuleApiApi::class),
         );
-        $this->assertSame(
-            ['actionsTestsApiIndex', 'actionsTestsApiShow', 'actionsTestsApiStore'],
-            $this->operationNames(AdTestApiApi::class),
-        );
         $this->assertSame(['agentContext'], $this->operationNames(AgentContextApi::class));
+        $this->assertSame(['getAttributionRecord'], $this->operationNames(AttributionRecordApi::class));
+        $this->assertSame(['getAuditEvents', 'verifyAuditEvents'], $this->operationNames(ActionAuditExportApiApi::class));
         $this->assertSame(['getCookieDeclaration'], $this->operationNames(CookieDeclarationApi::class));
         $this->assertSame(
-            ['launchCreativesIndex', 'launchCreativesShow', 'launchCreativesStatus', 'storeCreative', 'storeCreativeFromUrl'],
+            ['launchCreativesIndex', 'launchCreativesShow', 'launchCreativesStatus', 'showCreativeUrlImport', 'storeCreative', 'storeCreativeFromUrl'],
             $this->operationNames(CreativeApi::class),
         );
-        $this->assertSame(['launcherFileImport'], $this->operationNames(DraftBatchFileImportApi::class));
         $this->assertSame(
             ['launchPoliciesIndex', 'launchPoliciesRetire', 'launchPoliciesStore'],
             $this->operationNames(LaunchPolicyApi::class),
@@ -230,11 +176,20 @@ PHP;
             ],
             $this->operationNames(OperationsApi::class),
         );
-        $this->assertSame(
-            ['createSandboxKey', 'getSandbox', 'getSandboxKey', 'validateSandboxEvent', 'validateSandboxEventWithKey'],
-            $this->operationNames(SandboxApi::class),
-        );
         $this->assertSame(['getAccountInventory', 'getInventoryMetrics'], $this->operationNames(MetaInventoryExposureApi::class));
+        $this->assertSame(
+            [
+                'getArrivalsComparison',
+                'getCacByChannel',
+                'getConversionJourneys',
+                'getMonthlyStatements',
+                'getReportRowsArrivalsWindow',
+                'getReportRowsChannels',
+                'getReportRowsMonthlyStatements',
+            ],
+            $this->operationNames(SignalsExportApi::class),
+        );
+        $this->assertSame(['listWorkspaces'], $this->operationNames(CredentialWorkspaceApi::class));
     }
 
     public function test_targets_the_vendored_contract_version(): void
@@ -261,31 +216,9 @@ PHP;
         $this->assertSame('test-agent/1', $client->configuration->getUserAgent());
         $this->assertSame($client->configuration, $client->events->getConfig());
         $this->assertSame($client->configuration, $client->operations->getConfig());
-        $this->assertSame($client->configuration, $client->sandbox->getConfig());
+        $this->assertSame($client->configuration, $client->creatives->getConfig());
         $this->assertSame($client->configuration, $client->plans->getConfig());
-        $this->assertSame($client->configuration, $client->fileImports->getConfig());
         $this->assertSame($client->configuration, $client->launchPolicies->getConfig());
-
-        $stack = HandlerStack::create(new MockHandler([
-            new Response(200, ['Content-Type' => 'application/json'], '{}'),
-        ]));
-        $history = [];
-        $stack->push(Middleware::history($history));
-        $localClient = new Client(
-            baseUrl: 'http://localhost:4567/custom/v1/',
-            httpClient: new HttpClient(['handler' => $stack]),
-        );
-        $localClient->fileImports->launcherFileImport(
-            new \SplFileObject(__FILE__),
-            '123',
-            '456',
-            \Plainrouter\OpenAPI\Model\DraftBatchMode::DUPLICATE_ADSET,
-        );
-        $this->assertCount(1, $history);
-        $this->assertSame(
-            'http://localhost:4567/custom/v1/mcp/launcher/import',
-            (string) $history[0]['request']->getUri(),
-        );
     }
 
     public function test_uses_safe_defaults(): void
@@ -335,15 +268,15 @@ PHP;
         $this->assertSame('plainrouter-php/'.Version::SDK, $request->getHeaderLine('User-Agent'));
     }
 
-    public function test_zero_auth_sandbox_does_not_send_an_authorization_header(): void
+    public function test_zero_auth_cookie_declaration_does_not_send_an_authorization_header(): void
     {
-        $client = $this->stubbedClient([new Response(503, ['Content-Type' => 'application/json'], '{"message":"Unavailable."}')]);
+        $client = $this->stubbedClient([new Response(404, ['Content-Type' => 'application/json'], '{"message":"Not found."}')]);
 
         try {
-            $client->sandbox->getSandbox();
+            $client->cookieDeclarations->getCookieDeclaration('pk_live_00000000000000000000000000000001');
             $this->fail('Expected an API exception.');
         } catch (ApiException $exception) {
-            $this->assertSame(503, $exception->getCode());
+            $this->assertSame(404, $exception->getCode());
         }
 
         $this->assertFalse($this->history[0]['request']->hasHeader('Authorization'));
@@ -470,6 +403,21 @@ PHP;
             'id' => null,
             'workspace_id' => 1,
             'execution_mode' => 'full',
+            'agent_mode' => 'full',
+            'auto_permissions' => [
+                'pause' => true,
+                'activate_ad' => false,
+                'activate_campaign_or_ad_set' => false,
+                'lower_budget' => true,
+                'raise_budget' => false,
+                'upload_image' => true,
+                'create_paused_ad' => true,
+                'create_or_duplicate_ad_set' => false,
+                'create_campaign' => false,
+                'create_automation' => false,
+                'edit_automation' => false,
+                'turn_on_automation' => false,
+            ],
             'outcome_check_after_hours' => 24,
             'anomaly_threshold_percent' => '20.00',
         ];
@@ -483,12 +431,111 @@ PHP;
         $policy->getData()->setExecutionMode('unknown_mode');
     }
 
-    public function test_sandbox_model_flags_a_response_missing_required_fields(): void
+    public function test_store_creative_from_url_returns_202_pending_import(): void
     {
-        $sandbox = ObjectSerializer::deserialize('{"environment":"sandbox"}', GetSandbox200Response::class);
+        $pending = [
+            'import' => [
+                'id' => '01jtest0000000000000000001',
+                'status' => 'pending',
+                'outcome' => null,
+                'creative' => null,
+                'error' => null,
+                'created_at' => '2026-12-05T12:00:00Z',
+                'updated_at' => '2026-12-05T12:00:00Z',
+            ],
+        ];
+        $client = $this->stubbedClient([
+            new Response(202, ['Content-Type' => 'application/json'], json_encode($pending, JSON_THROW_ON_ERROR)),
+        ], 'creative-writer-test-token');
 
-        $this->assertInstanceOf(GetSandbox200Response::class, $sandbox);
-        $this->assertNotSame([], $sandbox->listInvalidProperties());
+        $request = new StoreCreativeFromUrlRequest([
+            'url' => 'https://cdn.example.test/ad.jpg',
+            'source_ref' => 'brief-1',
+            'tags' => new StoreCreativeFromUrlRequestTags([
+                'generator' => 'studio-a',
+                'generator_job' => 'render-42',
+            ]),
+        ]);
+        [$result, $status] = $client->creatives->storeCreativeFromUrlWithHttpInfo(1, $request);
+
+        $this->assertSame(202, $status);
+        $this->assertInstanceOf(CreativeUrlImportRead::class, $result);
+        $this->assertSame('01jtest0000000000000000001', $result->getImport()->getId());
+        $this->assertSame('pending', $result->getImport()->getStatus());
+        $this->assertNull($result->getImport()->getOutcome());
+        $this->assertNull($result->getImport()->getCreative());
+        $this->assertNull($result->getImport()->getError());
+        $this->assertSame('POST', $this->history[0]['request']->getMethod());
+        $this->assertSame('/api/v1/workspaces/1/admin/creatives/from-url', $this->history[0]['request']->getUri()->getPath());
+        $this->assertSame('Bearer creative-writer-test-token', $this->history[0]['request']->getHeaderLine('Authorization'));
+    }
+
+    public function test_show_creative_url_import_reads_done_and_failed_states(): void
+    {
+        $done = [
+            'import' => [
+                'id' => '01jtest0000000000000000001',
+                'status' => 'done',
+                'outcome' => 'created',
+                'creative' => [
+                    'id' => '01jtest0000000000000000099',
+                    'fingerprint' => 'sha256:abc123',
+                    'type' => 'image',
+                    'mime_type' => 'image/jpeg',
+                    'byte_size' => 4096,
+                    'width' => 1080,
+                    'height' => 1080,
+                    'aspect_ratio' => 1.0,
+                    'duration_ms' => null,
+                    'original_filename' => 'ad.jpg',
+                    'source_ref' => 'brief-1',
+                    'tags' => ['generator' => 'studio-a', 'generator_job' => 'render-42'],
+                    'status' => 'draft',
+                    'created_at' => '2026-12-05T12:00:01Z',
+                    'updated_at' => '2026-12-05T12:00:01Z',
+                ],
+                'error' => null,
+                'created_at' => '2026-12-05T12:00:00Z',
+                'updated_at' => '2026-12-05T12:00:01Z',
+            ],
+        ];
+        $failed = [
+            'import' => [
+                'id' => '01jtest0000000000000000002',
+                'status' => 'failed',
+                'outcome' => null,
+                'creative' => null,
+                'error' => [
+                    'code' => 'content_byte_cap_exceeded',
+                    'message' => 'The downloaded file exceeded the size limit.',
+                ],
+                'created_at' => '2026-12-05T12:00:00Z',
+                'updated_at' => '2026-12-05T12:00:02Z',
+            ],
+        ];
+        $client = $this->stubbedClient([
+            new Response(200, ['Content-Type' => 'application/json'], json_encode($done, JSON_THROW_ON_ERROR)),
+            new Response(200, ['Content-Type' => 'application/json'], json_encode($failed, JSON_THROW_ON_ERROR)),
+        ], 'creative-reader-test-token');
+
+        [$doneResult, $doneStatus] = $client->creatives->showCreativeUrlImportWithHttpInfo(1, '01jtest0000000000000000001');
+        $this->assertSame(200, $doneStatus);
+        $this->assertInstanceOf(CreativeUrlImportRead::class, $doneResult);
+        $this->assertSame('done', $doneResult->getImport()->getStatus());
+        $this->assertSame('created', $doneResult->getImport()->getOutcome());
+        $this->assertSame('01jtest0000000000000000099', $doneResult->getImport()->getCreative()->getId());
+        $this->assertNull($doneResult->getImport()->getError());
+
+        [$failedResult, $failedStatus] = $client->creatives->showCreativeUrlImportWithHttpInfo(1, '01jtest0000000000000000002');
+        $this->assertSame(200, $failedStatus);
+        $this->assertInstanceOf(CreativeUrlImportRead::class, $failedResult);
+        $this->assertSame('failed', $failedResult->getImport()->getStatus());
+        $this->assertNull($failedResult->getImport()->getCreative());
+        $this->assertSame('content_byte_cap_exceeded', $failedResult->getImport()->getError()->getCode());
+        $this->assertSame('The downloaded file exceeded the size limit.', $failedResult->getImport()->getError()->getMessage());
+
+        $this->assertSame('/api/v1/workspaces/1/admin/creatives/imports/01jtest0000000000000000001', $this->history[0]['request']->getUri()->getPath());
+        $this->assertSame('/api/v1/workspaces/1/admin/creatives/imports/01jtest0000000000000000002', $this->history[1]['request']->getUri()->getPath());
     }
 
     public function test_events_keeps_the_server_capture_time_pattern(): void

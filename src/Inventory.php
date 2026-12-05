@@ -29,16 +29,16 @@ final class Inventory extends GuardedMetaInventoryExposureApi
         return ErrorResponses::promise($observer, $generated->getAccountInventoryAsyncWithHttpInfo($workspace, $account_id, $level, $effective_status, $campaign_id, $adset_id, $after_id, $limit, $contentType), self::ERROR_MODELS + ['' => GetAccountInventory404Response::class]);
     }
 
-    public function getInventoryMetricsWithHttpInfo($workspace, $account_id, $start_date = null, $end_date = null, $campaign_id = null, $adset_id = null, $ad_id = null, $include_changes = null, $limit = null, $cursor = null, string $contentType = self::contentTypes['getInventoryMetrics'][0]): array
+    public function getInventoryMetricsWithHttpInfo($workspace, $account_id, $start_date = null, $end_date = null, $campaign_id = null, $adset_id = null, $ad_id = null, $include_changes = null, $include_revisions = null, $limit = null, $cursor = null, string $contentType = self::contentTypes['getInventoryMetrics'][0]): array
     {
         [$observer, $generated] = $this->inventoryApi();
-        return ErrorResponses::call($observer, fn (): array => $generated->getInventoryMetricsWithHttpInfo($workspace, $account_id, $start_date, $end_date, $campaign_id, $adset_id, $ad_id, $include_changes, $limit, $cursor, $contentType), self::ERROR_MODELS + ['' => ErrorMessage::class]);
+        return ErrorResponses::call($observer, fn (): array => $generated->getInventoryMetricsWithHttpInfo($workspace, $account_id, $start_date, $end_date, $campaign_id, $adset_id, $ad_id, $include_changes, $include_revisions, $limit, $cursor, $contentType), self::ERROR_MODELS + ['' => ErrorMessage::class]);
     }
 
-    public function getInventoryMetricsAsyncWithHttpInfo($workspace, $account_id, $start_date = null, $end_date = null, $campaign_id = null, $adset_id = null, $ad_id = null, $include_changes = null, $limit = null, $cursor = null, string $contentType = self::contentTypes['getInventoryMetrics'][0]): PromiseInterface
+    public function getInventoryMetricsAsyncWithHttpInfo($workspace, $account_id, $start_date = null, $end_date = null, $campaign_id = null, $adset_id = null, $ad_id = null, $include_changes = null, $include_revisions = null, $limit = null, $cursor = null, string $contentType = self::contentTypes['getInventoryMetrics'][0]): PromiseInterface
     {
         [$observer, $generated] = $this->inventoryApi();
-        return ErrorResponses::promise($observer, $generated->getInventoryMetricsAsyncWithHttpInfo($workspace, $account_id, $start_date, $end_date, $campaign_id, $adset_id, $ad_id, $include_changes, $limit, $cursor, $contentType), self::ERROR_MODELS + ['' => ErrorMessage::class]);
+        return ErrorResponses::promise($observer, $generated->getInventoryMetricsAsyncWithHttpInfo($workspace, $account_id, $start_date, $end_date, $campaign_id, $adset_id, $ad_id, $include_changes, $include_revisions, $limit, $cursor, $contentType), self::ERROR_MODELS + ['' => ErrorMessage::class]);
     }
 
     /** @return array{CopyResponseClient, GuardedMetaInventoryExposureApi} */

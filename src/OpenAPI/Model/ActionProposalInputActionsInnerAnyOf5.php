@@ -252,7 +252,7 @@ class ActionProposalInputActionsInnerAnyOf5 implements ModelInterface, ArrayAcce
         return self::$openAPIModelName;
     }
 
-    public const TYPE_SHIFT_SPEND = 'shift_spend';
+    public const TYPE_CREATE_AD_SET = 'create_ad_set';
 
     /**
      * Gets allowable values of the enum
@@ -262,7 +262,7 @@ class ActionProposalInputActionsInnerAnyOf5 implements ModelInterface, ArrayAcce
     public function getTypeAllowableValues()
     {
         return [
-            self::TYPE_SHIFT_SPEND,
+            self::TYPE_CREATE_AD_SET,
         ];
     }
 

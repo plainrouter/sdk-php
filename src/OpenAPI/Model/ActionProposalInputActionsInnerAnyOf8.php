@@ -59,7 +59,7 @@ class ActionProposalInputActionsInnerAnyOf8 implements ModelInterface, ArrayAcce
     protected static $openAPITypes = [
         'type' => 'string',
         'target_entity' => '\Plainrouter\OpenAPI\Model\ActionProposalInputActionsInnerAnyOf4TargetEntity',
-        'params' => 'object',
+        'params' => '\Plainrouter\OpenAPI\Model\ActionProposalInputActionsInnerAnyOf8Params',
         'rationale' => 'string',
         'idempotency_key' => 'string'
     ];
@@ -252,7 +252,7 @@ class ActionProposalInputActionsInnerAnyOf8 implements ModelInterface, ArrayAcce
         return self::$openAPIModelName;
     }
 
-    public const TYPE_CREATE_AD_SET = 'create_ad_set';
+    public const TYPE_DUPLICATE_AD_WITH_CREATIVE = 'duplicate_ad_with_creative';
 
     /**
      * Gets allowable values of the enum
@@ -262,7 +262,7 @@ class ActionProposalInputActionsInnerAnyOf8 implements ModelInterface, ArrayAcce
     public function getTypeAllowableValues()
     {
         return [
-            self::TYPE_CREATE_AD_SET,
+            self::TYPE_DUPLICATE_AD_WITH_CREATIVE,
         ];
     }
 
@@ -427,7 +427,7 @@ class ActionProposalInputActionsInnerAnyOf8 implements ModelInterface, ArrayAcce
     /**
      * Gets params
      *
-     * @return object
+     * @return \Plainrouter\OpenAPI\Model\ActionProposalInputActionsInnerAnyOf8Params
      */
     public function getParams()
     {
@@ -437,7 +437,7 @@ class ActionProposalInputActionsInnerAnyOf8 implements ModelInterface, ArrayAcce
     /**
      * Sets params
      *
-     * @param object $params params
+     * @param \Plainrouter\OpenAPI\Model\ActionProposalInputActionsInnerAnyOf8Params $params params
      *
      * @return self
      */

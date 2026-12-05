@@ -83,21 +83,6 @@
         },
         {
           "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/8"
-        },
-        {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/9"
-        },
-        {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10"
-        },
-        {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/11"
-        },
-        {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/12"
-        },
-        {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/13"
         }
       ]
     },
@@ -468,7 +453,7 @@
     "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/4/properties/type": {
       "type": "string",
       "enum": [
-        "replace_creative"
+        "create_campaign"
       ]
     },
     "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/4/properties/target_entity": {
@@ -547,7 +532,7 @@
     "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/5/properties/type": {
       "type": "string",
       "enum": [
-        "shift_spend"
+        "create_ad_set"
       ]
     },
     "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/5/properties/target_entity": {
@@ -626,7 +611,7 @@
     "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/6/properties/type": {
       "type": "string",
       "enum": [
-        "rollback"
+        "create_ad"
       ]
     },
     "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/6/properties/target_entity": {
@@ -705,7 +690,7 @@
     "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/7/properties/type": {
       "type": "string",
       "enum": [
-        "create_campaign"
+        "upload_asset"
       ]
     },
     "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/7/properties/target_entity": {
@@ -747,7 +732,60 @@
     },
     "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/7/properties/params": {
       "type": "object",
+      "required": [
+        "staged_asset_id",
+        "asset_type",
+        "filename",
+        "content_sha256"
+      ],
+      "properties": {
+        "staged_asset_id": {
+          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/7/properties/params/properties/staged_asset_id"
+        },
+        "asset_type": {
+          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/7/properties/params/properties/asset_type"
+        },
+        "filename": {
+          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/7/properties/params/properties/filename"
+        },
+        "content_sha256": {
+          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/7/properties/params/properties/content_sha256"
+        },
+        "mime_type": {
+          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/7/properties/params/properties/mime_type"
+        },
+        "size_bytes": {
+          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/7/properties/params/properties/size_bytes"
+        }
+      },
       "additionalProperties": false
+    },
+    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/7/properties/params/properties/staged_asset_id": {
+      "type": "string"
+    },
+    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/7/properties/params/properties/asset_type": {
+      "type": "string",
+      "enum": [
+        "image"
+      ]
+    },
+    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/7/properties/params/properties/filename": {
+      "type": "string"
+    },
+    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/7/properties/params/properties/content_sha256": {
+      "type": "string"
+    },
+    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/7/properties/params/properties/mime_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/7/properties/params/properties/size_bytes": {
+      "type": [
+        "integer",
+        "null"
+      ]
     },
     "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/7/properties/rationale": {
       "type": "string"
@@ -784,7 +822,7 @@
     "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/8/properties/type": {
       "type": "string",
       "enum": [
-        "create_ad_set"
+        "duplicate_ad_with_creative"
       ]
     },
     "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/8/properties/target_entity": {
@@ -826,516 +864,42 @@
     },
     "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/8/properties/params": {
       "type": "object",
-      "additionalProperties": false
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/8/properties/rationale": {
-      "type": "string"
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/8/properties/idempotency_key": {
-      "type": "string"
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/9": {
-      "type": "object",
-      "required": [
-        "type",
-        "target_entity",
-        "params",
-        "rationale"
-      ],
-      "properties": {
-        "type": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/9/properties/type"
-        },
-        "target_entity": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/9/properties/target_entity"
-        },
-        "params": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/9/properties/params"
-        },
-        "rationale": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/9/properties/rationale"
-        },
-        "idempotency_key": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/9/properties/idempotency_key"
-        }
-      }
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/9/properties/type": {
-      "type": "string",
-      "enum": [
-        "create_ad"
-      ]
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/9/properties/target_entity": {
-      "type": "object",
-      "required": [
-        "type",
-        "id"
-      ],
-      "properties": {
-        "type": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/9/properties/target_entity/properties/type"
-        },
-        "id": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/9/properties/target_entity/properties/id"
-        },
-        "name": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/9/properties/target_entity/properties/name"
-        }
-      },
-      "additionalProperties": false
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/9/properties/target_entity/properties/type": {
-      "type": "string",
-      "enum": [
-        "ad_account",
-        "campaign",
-        "ad_set",
-        "ad"
-      ]
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/9/properties/target_entity/properties/id": {
-      "type": "string"
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/9/properties/target_entity/properties/name": {
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/9/properties/params": {
-      "type": "object",
-      "additionalProperties": false
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/9/properties/rationale": {
-      "type": "string"
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/9/properties/idempotency_key": {
-      "type": "string"
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10": {
-      "type": "object",
-      "required": [
-        "type",
-        "target_entity",
-        "params",
-        "rationale"
-      ],
-      "properties": {
-        "type": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10/properties/type"
-        },
-        "target_entity": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10/properties/target_entity"
-        },
-        "params": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10/properties/params"
-        },
-        "rationale": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10/properties/rationale"
-        },
-        "idempotency_key": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10/properties/idempotency_key"
-        }
-      }
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10/properties/type": {
-      "type": "string",
-      "enum": [
-        "upload_asset"
-      ]
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10/properties/target_entity": {
-      "type": "object",
-      "required": [
-        "type",
-        "id"
-      ],
-      "properties": {
-        "type": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10/properties/target_entity/properties/type"
-        },
-        "id": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10/properties/target_entity/properties/id"
-        },
-        "name": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10/properties/target_entity/properties/name"
-        }
-      },
-      "additionalProperties": false
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10/properties/target_entity/properties/type": {
-      "type": "string",
-      "enum": [
-        "ad_account",
-        "campaign",
-        "ad_set",
-        "ad"
-      ]
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10/properties/target_entity/properties/id": {
-      "type": "string"
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10/properties/target_entity/properties/name": {
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10/properties/params": {
-      "type": "object",
-      "required": [
-        "staged_asset_id",
-        "asset_type",
-        "filename",
-        "content_sha256"
-      ],
-      "properties": {
-        "staged_asset_id": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10/properties/params/properties/staged_asset_id"
-        },
-        "asset_type": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10/properties/params/properties/asset_type"
-        },
-        "filename": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10/properties/params/properties/filename"
-        },
-        "content_sha256": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10/properties/params/properties/content_sha256"
-        },
-        "mime_type": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10/properties/params/properties/mime_type"
-        },
-        "size_bytes": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10/properties/params/properties/size_bytes"
-        }
-      },
-      "additionalProperties": false
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10/properties/params/properties/staged_asset_id": {
-      "type": "string"
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10/properties/params/properties/asset_type": {
-      "type": "string",
-      "enum": [
-        "image"
-      ]
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10/properties/params/properties/filename": {
-      "type": "string"
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10/properties/params/properties/content_sha256": {
-      "type": "string"
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10/properties/params/properties/mime_type": {
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10/properties/params/properties/size_bytes": {
-      "type": [
-        "integer",
-        "null"
-      ]
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10/properties/rationale": {
-      "type": "string"
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/10/properties/idempotency_key": {
-      "type": "string"
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/11": {
-      "type": "object",
-      "required": [
-        "type",
-        "target_entity",
-        "params",
-        "rationale"
-      ],
-      "properties": {
-        "type": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/11/properties/type"
-        },
-        "target_entity": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/11/properties/target_entity"
-        },
-        "params": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/11/properties/params"
-        },
-        "rationale": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/11/properties/rationale"
-        },
-        "idempotency_key": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/11/properties/idempotency_key"
-        }
-      }
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/11/properties/type": {
-      "type": "string",
-      "enum": [
-        "adjust_budget"
-      ]
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/11/properties/target_entity": {
-      "type": "object",
-      "required": [
-        "type",
-        "id"
-      ],
-      "properties": {
-        "type": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/11/properties/target_entity/properties/type"
-        },
-        "id": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/11/properties/target_entity/properties/id"
-        },
-        "name": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/11/properties/target_entity/properties/name"
-        }
-      },
-      "additionalProperties": false
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/11/properties/target_entity/properties/type": {
-      "type": "string",
-      "enum": [
-        "ad_account",
-        "campaign",
-        "ad_set",
-        "ad"
-      ]
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/11/properties/target_entity/properties/id": {
-      "type": "string"
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/11/properties/target_entity/properties/name": {
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/11/properties/params": {
-      "type": "object",
-      "required": [
-        "new_daily_budget_minor"
-      ],
-      "properties": {
-        "new_daily_budget_minor": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/11/properties/params/properties/new_daily_budget_minor"
-        }
-      },
-      "additionalProperties": false
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/11/properties/params/properties/new_daily_budget_minor": {
-      "type": "integer"
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/11/properties/rationale": {
-      "type": "string"
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/11/properties/idempotency_key": {
-      "type": "string"
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/12": {
-      "type": "object",
-      "required": [
-        "type",
-        "target_entity",
-        "params",
-        "rationale"
-      ],
-      "properties": {
-        "type": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/12/properties/type"
-        },
-        "target_entity": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/12/properties/target_entity"
-        },
-        "params": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/12/properties/params"
-        },
-        "rationale": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/12/properties/rationale"
-        },
-        "idempotency_key": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/12/properties/idempotency_key"
-        }
-      }
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/12/properties/type": {
-      "type": "string",
-      "enum": [
-        "set_status"
-      ]
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/12/properties/target_entity": {
-      "type": "object",
-      "required": [
-        "type",
-        "id"
-      ],
-      "properties": {
-        "type": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/12/properties/target_entity/properties/type"
-        },
-        "id": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/12/properties/target_entity/properties/id"
-        },
-        "name": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/12/properties/target_entity/properties/name"
-        }
-      },
-      "additionalProperties": false
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/12/properties/target_entity/properties/type": {
-      "type": "string",
-      "enum": [
-        "ad_account",
-        "campaign",
-        "ad_set",
-        "ad"
-      ]
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/12/properties/target_entity/properties/id": {
-      "type": "string"
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/12/properties/target_entity/properties/name": {
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/12/properties/params": {
-      "type": "object",
-      "required": [
-        "status"
-      ],
-      "properties": {
-        "status": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/12/properties/params/properties/status"
-        }
-      },
-      "additionalProperties": false
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/12/properties/params/properties/status": {
-      "type": "string",
-      "enum": [
-        "active",
-        "paused"
-      ]
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/12/properties/rationale": {
-      "type": "string"
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/12/properties/idempotency_key": {
-      "type": "string"
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/13": {
-      "type": "object",
-      "required": [
-        "type",
-        "target_entity",
-        "params",
-        "rationale"
-      ],
-      "properties": {
-        "type": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/13/properties/type"
-        },
-        "target_entity": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/13/properties/target_entity"
-        },
-        "params": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/13/properties/params"
-        },
-        "rationale": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/13/properties/rationale"
-        },
-        "idempotency_key": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/13/properties/idempotency_key"
-        }
-      }
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/13/properties/type": {
-      "type": "string",
-      "enum": [
-        "duplicate_ad_with_creative"
-      ]
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/13/properties/target_entity": {
-      "type": "object",
-      "required": [
-        "type",
-        "id"
-      ],
-      "properties": {
-        "type": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/13/properties/target_entity/properties/type"
-        },
-        "id": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/13/properties/target_entity/properties/id"
-        },
-        "name": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/13/properties/target_entity/properties/name"
-        }
-      },
-      "additionalProperties": false
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/13/properties/target_entity/properties/type": {
-      "type": "string",
-      "enum": [
-        "ad_account",
-        "campaign",
-        "ad_set",
-        "ad"
-      ]
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/13/properties/target_entity/properties/id": {
-      "type": "string"
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/13/properties/target_entity/properties/name": {
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/13/properties/params": {
-      "type": "object",
       "required": [
         "asset_id",
         "status"
       ],
       "properties": {
         "asset_id": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/13/properties/params/properties/asset_id"
+          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/8/properties/params/properties/asset_id"
         },
         "status": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/13/properties/params/properties/status"
+          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/8/properties/params/properties/status"
         },
         "name_suffix": {
-          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/13/properties/params/properties/name_suffix"
+          "$ref": "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/8/properties/params/properties/name_suffix"
         }
       },
       "additionalProperties": false
     },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/13/properties/params/properties/asset_id": {
+    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/8/properties/params/properties/asset_id": {
       "type": "string"
     },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/13/properties/params/properties/status": {
+    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/8/properties/params/properties/status": {
       "type": "string",
       "enum": [
         "paused"
       ]
     },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/13/properties/params/properties/name_suffix": {
+    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/8/properties/params/properties/name_suffix": {
       "type": [
         "string",
         "null"
       ]
     },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/13/properties/rationale": {
+    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/8/properties/rationale": {
       "type": "string"
     },
-    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/13/properties/idempotency_key": {
+    "#/components/schemas/ActionProposalInput/properties/actions/items/anyOf/8/properties/idempotency_key": {
       "type": "string"
     },
     "#/components/schemas/ActionProposalInput/properties/rationale": {
@@ -2200,105 +1764,6 @@
     "#/paths/~1agent~1workspaces~1{workspace}~1action-rules~1{action_rule}/patch/requestBody/content/application~1json/schema/properties/current_revision_id/anyOf/3": {
       "type": "object"
     },
-    "#/paths/~1agent~1workspaces~1{workspace}~1tests/post/requestBody/content/application~1json/schema": {
-      "type": "object",
-      "required": [
-        "platform_ad_account_id",
-        "ad_set_id",
-        "member_ad_ids",
-        "axis",
-        "event_name"
-      ],
-      "properties": {
-        "platform_ad_account_id": {
-          "$ref": "#/paths/~1agent~1workspaces~1{workspace}~1tests/post/requestBody/content/application~1json/schema/properties/platform_ad_account_id"
-        },
-        "ad_set_id": {
-          "$ref": "#/paths/~1agent~1workspaces~1{workspace}~1tests/post/requestBody/content/application~1json/schema/properties/ad_set_id"
-        },
-        "member_ad_ids": {
-          "$ref": "#/paths/~1agent~1workspaces~1{workspace}~1tests/post/requestBody/content/application~1json/schema/properties/member_ad_ids"
-        },
-        "axis": {
-          "$ref": "#/paths/~1agent~1workspaces~1{workspace}~1tests/post/requestBody/content/application~1json/schema/properties/axis"
-        },
-        "event_name": {
-          "$ref": "#/paths/~1agent~1workspaces~1{workspace}~1tests/post/requestBody/content/application~1json/schema/properties/event_name"
-        },
-        "arrivals_floor": {
-          "$ref": "#/paths/~1agent~1workspaces~1{workspace}~1tests/post/requestBody/content/application~1json/schema/properties/arrivals_floor"
-        },
-        "minimum_conversions": {
-          "$ref": "#/paths/~1agent~1workspaces~1{workspace}~1tests/post/requestBody/content/application~1json/schema/properties/minimum_conversions"
-        },
-        "maximum_days": {
-          "$ref": "#/paths/~1agent~1workspaces~1{workspace}~1tests/post/requestBody/content/application~1json/schema/properties/maximum_days"
-        },
-        "maximum_spend_minor": {
-          "$ref": "#/paths/~1agent~1workspaces~1{workspace}~1tests/post/requestBody/content/application~1json/schema/properties/maximum_spend_minor"
-        }
-      }
-    },
-    "#/paths/~1agent~1workspaces~1{workspace}~1tests/post/requestBody/content/application~1json/schema/properties/platform_ad_account_id": {
-      "type": "integer"
-    },
-    "#/paths/~1agent~1workspaces~1{workspace}~1tests/post/requestBody/content/application~1json/schema/properties/ad_set_id": {
-      "type": "string"
-    },
-    "#/paths/~1agent~1workspaces~1{workspace}~1tests/post/requestBody/content/application~1json/schema/properties/member_ad_ids": {
-      "type": "array",
-      "items": {
-        "$ref": "#/paths/~1agent~1workspaces~1{workspace}~1tests/post/requestBody/content/application~1json/schema/properties/member_ad_ids/items"
-      }
-    },
-    "#/paths/~1agent~1workspaces~1{workspace}~1tests/post/requestBody/content/application~1json/schema/properties/member_ad_ids/items": {
-      "type": "string"
-    },
-    "#/paths/~1agent~1workspaces~1{workspace}~1tests/post/requestBody/content/application~1json/schema/properties/axis": {
-      "type": "string",
-      "enum": [
-        "hook",
-        "angle",
-        "visual",
-        "offer",
-        "format",
-        "landing"
-      ]
-    },
-    "#/paths/~1agent~1workspaces~1{workspace}~1tests/post/requestBody/content/application~1json/schema/properties/event_name": {
-      "type": "string"
-    },
-    "#/paths/~1agent~1workspaces~1{workspace}~1tests/post/requestBody/content/application~1json/schema/properties/arrivals_floor": {
-      "type": "integer"
-    },
-    "#/paths/~1agent~1workspaces~1{workspace}~1tests/post/requestBody/content/application~1json/schema/properties/minimum_conversions": {
-      "type": "integer"
-    },
-    "#/paths/~1agent~1workspaces~1{workspace}~1tests/post/requestBody/content/application~1json/schema/properties/maximum_days": {
-      "type": "integer"
-    },
-    "#/paths/~1agent~1workspaces~1{workspace}~1tests/post/requestBody/content/application~1json/schema/properties/maximum_spend_minor": {
-      "anyOf": [
-        {
-          "$ref": "#/paths/~1agent~1workspaces~1{workspace}~1tests/post/requestBody/content/application~1json/schema/properties/maximum_spend_minor/anyOf/0"
-        },
-        {
-          "$ref": "#/paths/~1agent~1workspaces~1{workspace}~1tests/post/requestBody/content/application~1json/schema/properties/maximum_spend_minor/anyOf/1"
-        },
-        {
-          "$ref": "#/paths/~1agent~1workspaces~1{workspace}~1tests/post/requestBody/content/application~1json/schema/properties/maximum_spend_minor/anyOf/2"
-        }
-      ]
-    },
-    "#/paths/~1agent~1workspaces~1{workspace}~1tests/post/requestBody/content/application~1json/schema/properties/maximum_spend_minor/anyOf/0": {
-      "type": "string"
-    },
-    "#/paths/~1agent~1workspaces~1{workspace}~1tests/post/requestBody/content/application~1json/schema/properties/maximum_spend_minor/anyOf/1": {
-      "type": "integer"
-    },
-    "#/paths/~1agent~1workspaces~1{workspace}~1tests/post/requestBody/content/application~1json/schema/properties/maximum_spend_minor/anyOf/2": {
-      "type": "null"
-    },
     "#/paths/~1workspaces~1{workspace}~1admin~1creatives/post/requestBody/content/multipart~1form-data/schema": {
       "type": "object",
       "required": [
@@ -3032,78 +2497,6 @@
         "null"
       ]
     },
-    "#/paths/~1mcp~1launcher~1import/post/requestBody/content/multipart~1form-data/schema": {
-      "$ref": "#/components/schemas/DraftBatchFileImportRequest"
-    },
-    "#/components/schemas/DraftBatchFileImportRequest": {
-      "type": "object",
-      "title": "DraftBatchFileImportRequest",
-      "required": [
-        "file",
-        "source_adset_id",
-        "source_ad_id",
-        "mode"
-      ],
-      "properties": {
-        "file": {
-          "$ref": "#/components/schemas/DraftBatchFileImportRequest/properties/file"
-        },
-        "source_adset_id": {
-          "$ref": "#/components/schemas/DraftBatchFileImportRequest/properties/source_adset_id"
-        },
-        "source_ad_id": {
-          "$ref": "#/components/schemas/DraftBatchFileImportRequest/properties/source_ad_id"
-        },
-        "mode": {
-          "$ref": "#/components/schemas/DraftBatchFileImportRequest/properties/mode"
-        },
-        "folder_to_adset": {
-          "$ref": "#/components/schemas/DraftBatchFileImportRequest/properties/folder_to_adset"
-        },
-        "grouping_enabled": {
-          "$ref": "#/components/schemas/DraftBatchFileImportRequest/properties/grouping_enabled"
-        },
-        "account_id": {
-          "$ref": "#/components/schemas/DraftBatchFileImportRequest/properties/account_id"
-        },
-        "workspace_id": {
-          "$ref": "#/components/schemas/DraftBatchFileImportRequest/properties/workspace_id"
-        }
-      }
-    },
-    "#/components/schemas/DraftBatchFileImportRequest/properties/file": {
-      "type": "string"
-    },
-    "#/components/schemas/DraftBatchFileImportRequest/properties/source_adset_id": {
-      "type": "string"
-    },
-    "#/components/schemas/DraftBatchFileImportRequest/properties/source_ad_id": {
-      "type": "string"
-    },
-    "#/components/schemas/DraftBatchFileImportRequest/properties/mode": {
-      "$ref": "#/components/schemas/DraftBatchMode"
-    },
-    "#/components/schemas/DraftBatchMode": {
-      "type": "string",
-      "title": "DraftBatchMode",
-      "enum": [
-        "duplicate_adset",
-        "duplicate_adset_per_media",
-        "add_to_adset"
-      ]
-    },
-    "#/components/schemas/DraftBatchFileImportRequest/properties/folder_to_adset": {
-      "type": "boolean"
-    },
-    "#/components/schemas/DraftBatchFileImportRequest/properties/grouping_enabled": {
-      "type": "boolean"
-    },
-    "#/components/schemas/DraftBatchFileImportRequest/properties/account_id": {
-      "type": "integer"
-    },
-    "#/components/schemas/DraftBatchFileImportRequest/properties/workspace_id": {
-      "type": "integer"
-    },
     "#/paths/~1events/post/requestBody/content/application~1json/schema": {
       "anyOf": [
         {
@@ -3624,110 +3017,6 @@
       "required": [
         "identifier"
       ]
-    },
-    "#/paths/~1sandbox~1events/post/requestBody/content/application~1json/schema": {
-      "type": "object",
-      "required": [
-        "event_name"
-      ],
-      "properties": {
-        "event_id": {
-          "$ref": "#/paths/~1sandbox~1events/post/requestBody/content/application~1json/schema/properties/event_id"
-        },
-        "event_name": {
-          "$ref": "#/paths/~1sandbox~1events/post/requestBody/content/application~1json/schema/properties/event_name"
-        },
-        "action_source": {
-          "$ref": "#/paths/~1sandbox~1events/post/requestBody/content/application~1json/schema/properties/action_source"
-        },
-        "value_data": {
-          "$ref": "#/paths/~1sandbox~1events/post/requestBody/content/application~1json/schema/properties/value_data"
-        }
-      }
-    },
-    "#/paths/~1sandbox~1events/post/requestBody/content/application~1json/schema/properties/event_id": {
-      "type": "string"
-    },
-    "#/paths/~1sandbox~1events/post/requestBody/content/application~1json/schema/properties/event_name": {
-      "type": "string"
-    },
-    "#/paths/~1sandbox~1events/post/requestBody/content/application~1json/schema/properties/action_source": {
-      "type": "string"
-    },
-    "#/paths/~1sandbox~1events/post/requestBody/content/application~1json/schema/properties/value_data": {
-      "type": "object",
-      "properties": {
-        "value": {
-          "$ref": "#/paths/~1sandbox~1events/post/requestBody/content/application~1json/schema/properties/value_data/properties/value"
-        },
-        "currency": {
-          "$ref": "#/paths/~1sandbox~1events/post/requestBody/content/application~1json/schema/properties/value_data/properties/currency"
-        },
-        "order_id": {
-          "$ref": "#/paths/~1sandbox~1events/post/requestBody/content/application~1json/schema/properties/value_data/properties/order_id"
-        }
-      }
-    },
-    "#/paths/~1sandbox~1events/post/requestBody/content/application~1json/schema/properties/value_data/properties/value": {
-      "type": "string"
-    },
-    "#/paths/~1sandbox~1events/post/requestBody/content/application~1json/schema/properties/value_data/properties/currency": {
-      "type": "string"
-    },
-    "#/paths/~1sandbox~1events/post/requestBody/content/application~1json/schema/properties/value_data/properties/order_id": {
-      "type": "string"
-    },
-    "#/paths/~1sandbox~1keyed-events/post/requestBody/content/application~1json/schema": {
-      "type": "object",
-      "required": [
-        "event_name"
-      ],
-      "properties": {
-        "event_id": {
-          "$ref": "#/paths/~1sandbox~1keyed-events/post/requestBody/content/application~1json/schema/properties/event_id"
-        },
-        "event_name": {
-          "$ref": "#/paths/~1sandbox~1keyed-events/post/requestBody/content/application~1json/schema/properties/event_name"
-        },
-        "action_source": {
-          "$ref": "#/paths/~1sandbox~1keyed-events/post/requestBody/content/application~1json/schema/properties/action_source"
-        },
-        "value_data": {
-          "$ref": "#/paths/~1sandbox~1keyed-events/post/requestBody/content/application~1json/schema/properties/value_data"
-        }
-      }
-    },
-    "#/paths/~1sandbox~1keyed-events/post/requestBody/content/application~1json/schema/properties/event_id": {
-      "type": "string"
-    },
-    "#/paths/~1sandbox~1keyed-events/post/requestBody/content/application~1json/schema/properties/event_name": {
-      "type": "string"
-    },
-    "#/paths/~1sandbox~1keyed-events/post/requestBody/content/application~1json/schema/properties/action_source": {
-      "type": "string"
-    },
-    "#/paths/~1sandbox~1keyed-events/post/requestBody/content/application~1json/schema/properties/value_data": {
-      "type": "object",
-      "properties": {
-        "value": {
-          "$ref": "#/paths/~1sandbox~1keyed-events/post/requestBody/content/application~1json/schema/properties/value_data/properties/value"
-        },
-        "currency": {
-          "$ref": "#/paths/~1sandbox~1keyed-events/post/requestBody/content/application~1json/schema/properties/value_data/properties/currency"
-        },
-        "order_id": {
-          "$ref": "#/paths/~1sandbox~1keyed-events/post/requestBody/content/application~1json/schema/properties/value_data/properties/order_id"
-        }
-      }
-    },
-    "#/paths/~1sandbox~1keyed-events/post/requestBody/content/application~1json/schema/properties/value_data/properties/value": {
-      "type": "string"
-    },
-    "#/paths/~1sandbox~1keyed-events/post/requestBody/content/application~1json/schema/properties/value_data/properties/currency": {
-      "type": "string"
-    },
-    "#/paths/~1sandbox~1keyed-events/post/requestBody/content/application~1json/schema/properties/value_data/properties/order_id": {
-      "type": "string"
     }
   },
   "operations": {
@@ -3735,21 +3024,17 @@
     "POST /agent/workspaces/{workspace}/actions": "#/paths/~1agent~1workspaces~1{workspace}~1actions/post/requestBody/content/application~1json/schema",
     "POST /agent/workspaces/{workspace}/action-rules": "#/paths/~1agent~1workspaces~1{workspace}~1action-rules/post/requestBody/content/application~1json/schema",
     "PATCH /agent/workspaces/{workspace}/action-rules/{action_rule}": "#/paths/~1agent~1workspaces~1{workspace}~1action-rules~1{action_rule}/patch/requestBody/content/application~1json/schema",
-    "POST /agent/workspaces/{workspace}/tests": "#/paths/~1agent~1workspaces~1{workspace}~1tests/post/requestBody/content/application~1json/schema",
     "POST /workspaces/{workspace}/admin/creatives": "#/paths/~1workspaces~1{workspace}~1admin~1creatives/post/requestBody/content/multipart~1form-data/schema",
     "POST /workspaces/{workspace}/admin/creatives/from-url": "#/paths/~1workspaces~1{workspace}~1admin~1creatives~1from-url/post/requestBody/content/application~1json/schema",
     "PATCH /workspaces/{workspace}/admin/creatives/{creative}/status": "#/paths/~1workspaces~1{workspace}~1admin~1creatives~1{creative}~1status/patch/requestBody/content/application~1json/schema",
     "POST /workspaces/{workspace}/admin/plans": "#/paths/~1workspaces~1{workspace}~1admin~1plans/post/requestBody/content/application~1json/schema",
     "PATCH /workspaces/{workspace}/admin/plans/{deployment_plan}": "#/paths/~1workspaces~1{workspace}~1admin~1plans~1{deployment_plan}/patch/requestBody/content/application~1json/schema",
     "POST /workspaces/{workspace}/admin/plans/{deployment_plan}/execute": "#/paths/~1workspaces~1{workspace}~1admin~1plans~1{deployment_plan}~1execute/post/requestBody/content/application~1json/schema",
-    "POST /mcp/launcher/import": "#/paths/~1mcp~1launcher~1import/post/requestBody/content/multipart~1form-data/schema",
     "POST /events": "#/paths/~1events/post/requestBody/content/application~1json/schema",
     "POST /workspaces/{workspace}/admin/policies": "#/paths/~1workspaces~1{workspace}~1admin~1policies/post/requestBody/content/application~1json/schema",
     "PATCH /destinations/{destination}/test-mode": "#/paths/~1destinations~1{destination}~1test-mode/patch/requestBody/content/application~1json/schema",
     "POST /destinations/{destination}/test-purchase": "#/paths/~1destinations~1{destination}~1test-purchase/post/requestBody/content/application~1json/schema",
     "POST /deliveries/replay": "#/paths/~1deliveries~1replay/post/requestBody/content/application~1json/schema",
-    "DELETE /user-data": "#/paths/~1user-data/delete/requestBody/content/application~1json/schema",
-    "POST /sandbox/events": "#/paths/~1sandbox~1events/post/requestBody/content/application~1json/schema",
-    "POST /sandbox/keyed-events": "#/paths/~1sandbox~1keyed-events/post/requestBody/content/application~1json/schema"
+    "DELETE /user-data": "#/paths/~1user-data/delete/requestBody/content/application~1json/schema"
   }
 }

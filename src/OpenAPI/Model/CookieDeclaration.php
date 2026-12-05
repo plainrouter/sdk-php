@@ -58,7 +58,10 @@ class CookieDeclaration implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $openAPITypes = [
         'scan_date' => '\DateTime',
-        'categories' => '\Plainrouter\OpenAPI\Model\CookieDeclarationCategories'
+        'categories' => '\Plainrouter\OpenAPI\Model\CookieDeclarationCategories',
+        'scan_status' => 'string',
+        'scans' => '\Plainrouter\OpenAPI\Model\CookieDeclarationScansInner[]',
+        'coverage' => '\Plainrouter\OpenAPI\Model\CookieDeclarationCoverage'
     ];
 
     /**
@@ -70,7 +73,10 @@ class CookieDeclaration implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $openAPIFormats = [
         'scan_date' => 'date-time',
-        'categories' => null
+        'categories' => null,
+        'scan_status' => null,
+        'scans' => null,
+        'coverage' => null
     ];
 
     /**
@@ -80,7 +86,10 @@ class CookieDeclaration implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static array $openAPINullables = [
         'scan_date' => true,
-        'categories' => false
+        'categories' => false,
+        'scan_status' => false,
+        'scans' => false,
+        'coverage' => false
     ];
 
     /**
@@ -170,7 +179,10 @@ class CookieDeclaration implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $attributeMap = [
         'scan_date' => 'scan_date',
-        'categories' => 'categories'
+        'categories' => 'categories',
+        'scan_status' => 'scan_status',
+        'scans' => 'scans',
+        'coverage' => 'coverage'
     ];
 
     /**
@@ -180,7 +192,10 @@ class CookieDeclaration implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $setters = [
         'scan_date' => 'setScanDate',
-        'categories' => 'setCategories'
+        'categories' => 'setCategories',
+        'scan_status' => 'setScanStatus',
+        'scans' => 'setScans',
+        'coverage' => 'setCoverage'
     ];
 
     /**
@@ -190,7 +205,10 @@ class CookieDeclaration implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $getters = [
         'scan_date' => 'getScanDate',
-        'categories' => 'getCategories'
+        'categories' => 'getCategories',
+        'scan_status' => 'getScanStatus',
+        'scans' => 'getScans',
+        'coverage' => 'getCoverage'
     ];
 
     /**
@@ -234,6 +252,23 @@ class CookieDeclaration implements ModelInterface, ArrayAccess, \JsonSerializabl
         return self::$openAPIModelName;
     }
 
+    public const SCAN_STATUS_CURRENT = 'current';
+    public const SCAN_STATUS_STALE = 'stale';
+    public const SCAN_STATUS_UNKNOWN = 'unknown';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getScanStatusAllowableValues()
+    {
+        return [
+            self::SCAN_STATUS_CURRENT,
+            self::SCAN_STATUS_STALE,
+            self::SCAN_STATUS_UNKNOWN,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -252,6 +287,9 @@ class CookieDeclaration implements ModelInterface, ArrayAccess, \JsonSerializabl
     {
         $this->setIfExists('scan_date', $data ?? [], null);
         $this->setIfExists('categories', $data ?? [], null);
+        $this->setIfExists('scan_status', $data ?? [], null);
+        $this->setIfExists('scans', $data ?? [], null);
+        $this->setIfExists('coverage', $data ?? [], null);
     }
 
     /**
@@ -286,6 +324,24 @@ class CookieDeclaration implements ModelInterface, ArrayAccess, \JsonSerializabl
         }
         if ($this->container['categories'] === null) {
             $invalidProperties[] = "'categories' can't be null";
+        }
+        if ($this->container['scan_status'] === null) {
+            $invalidProperties[] = "'scan_status' can't be null";
+        }
+        $allowedValues = $this->getScanStatusAllowableValues();
+        if (!is_null($this->container['scan_status']) && !in_array($this->container['scan_status'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'scan_status', must be one of '%s'",
+                $this->container['scan_status'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if ($this->container['scans'] === null) {
+            $invalidProperties[] = "'scans' can't be null";
+        }
+        if ($this->container['coverage'] === null) {
+            $invalidProperties[] = "'coverage' can't be null";
         }
         return $invalidProperties;
     }
@@ -359,6 +415,97 @@ class CookieDeclaration implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable categories cannot be null');
         }
         $this->container['categories'] = $categories;
+
+        return $this;
+    }
+
+    /**
+     * Gets scan_status
+     *
+     * @return string
+     */
+    public function getScanStatus()
+    {
+        return $this->container['scan_status'];
+    }
+
+    /**
+     * Sets scan_status
+     *
+     * @param string $scan_status Unknown if any hostname lacks a successful scan; stale after one month or a newer unsuccessful attempt.
+     *
+     * @return self
+     */
+    public function setScanStatus($scan_status)
+    {
+        if (is_null($scan_status)) {
+            throw new \InvalidArgumentException('non-nullable scan_status cannot be null');
+        }
+        $allowedValues = $this->getScanStatusAllowableValues();
+        if (!in_array($scan_status, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'scan_status', must be one of '%s'",
+                    $scan_status,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['scan_status'] = $scan_status;
+
+        return $this;
+    }
+
+    /**
+     * Gets scans
+     *
+     * @return \Plainrouter\OpenAPI\Model\CookieDeclarationScansInner[]
+     */
+    public function getScans()
+    {
+        return $this->container['scans'];
+    }
+
+    /**
+     * Sets scans
+     *
+     * @param \Plainrouter\OpenAPI\Model\CookieDeclarationScansInner[] $scans scans
+     *
+     * @return self
+     */
+    public function setScans($scans)
+    {
+        if (is_null($scans)) {
+            throw new \InvalidArgumentException('non-nullable scans cannot be null');
+        }
+        $this->container['scans'] = $scans;
+
+        return $this;
+    }
+
+    /**
+     * Gets coverage
+     *
+     * @return \Plainrouter\OpenAPI\Model\CookieDeclarationCoverage
+     */
+    public function getCoverage()
+    {
+        return $this->container['coverage'];
+    }
+
+    /**
+     * Sets coverage
+     *
+     * @param \Plainrouter\OpenAPI\Model\CookieDeclarationCoverage $coverage coverage
+     *
+     * @return self
+     */
+    public function setCoverage($coverage)
+    {
+        if (is_null($coverage)) {
+            throw new \InvalidArgumentException('non-nullable coverage cannot be null');
+        }
+        $this->container['coverage'] = $coverage;
 
         return $this;
     }

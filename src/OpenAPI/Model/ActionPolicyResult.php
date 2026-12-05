@@ -653,7 +653,7 @@ class ActionPolicyResult implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets requested_minor
      *
-     * @param int|null $requested_minor requested_minor
+     * @param int|null $requested_minor Requested daily budget in Meta budget units for the account currency: whole units for CLP, COP, CRC, HUF, IDR, ISK, JPY, KRW, PYG, TWD and VND, and hundredths of a unit for every other currency Meta lists, including BHD and JOD. Null for other action types.
      *
      * @return self
      */
