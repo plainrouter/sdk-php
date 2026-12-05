@@ -538,6 +538,17 @@ final class ClientTest extends TestCase
         $this->assertSame('/api/v1/workspaces/1/admin/creatives/imports/01jtest0000000000000000002', $this->history[1]['request']->getUri()->getPath());
     }
 
+    public function test_creative_url_import_model_flags_a_response_missing_required_fields(): void
+    {
+        $missingImport = ObjectSerializer::deserialize('{}', CreativeUrlImportRead::class);
+        $this->assertInstanceOf(CreativeUrlImportRead::class, $missingImport);
+        $this->assertContains("'import' can't be null", $missingImport->listInvalidProperties());
+
+        $missingStatus = ObjectSerializer::deserialize('{"import":{"id":"01jtest0000000000000000001"}}', CreativeUrlImportRead::class);
+        $this->assertInstanceOf(CreativeUrlImportRead::class, $missingStatus);
+        $this->assertContains("'status' can't be null", $missingStatus->getImport()->listInvalidProperties());
+    }
+
     public function test_events_keeps_the_server_capture_time_pattern(): void
     {
         $this->assertSame(
